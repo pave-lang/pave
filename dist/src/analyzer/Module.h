@@ -64,64 +64,64 @@ bool Module__add_module(struct Module* self, struct Token* name_token, struct st
 #line 81 "src/analyzer/Module.pv"
 bool Module__parse(struct Module* self);
 
-#line 389 "src/analyzer/Module.pv"
+#line 361 "src/analyzer/Module.pv"
 bool Module__add_use_namespaces(struct Module* self);
 
-#line 399 "src/analyzer/Module.pv"
+#line 371 "src/analyzer/Module.pv"
 bool Module__add_use_namespace(struct Module* self, struct NamespacePath* path);
 
-#line 431 "src/analyzer/Module.pv"
+#line 403 "src/analyzer/Module.pv"
 bool Module__fill_namespace(struct Module* self);
 
-#line 489 "src/analyzer/Module.pv"
+#line 461 "src/analyzer/Module.pv"
 bool Module__prefill_types(struct Module* self);
 
-#line 535 "src/analyzer/Module.pv"
+#line 507 "src/analyzer/Module.pv"
 bool Module__prefill_types_impl(struct Module* self);
 
-#line 610 "src/analyzer/Module.pv"
+#line 582 "src/analyzer/Module.pv"
 bool Module__parse_declarations(struct Module* self);
 
-#line 665 "src/analyzer/Module.pv"
+#line 637 "src/analyzer/Module.pv"
 bool Module__parse_globals(struct Module* self);
 
-#line 681 "src/analyzer/Module.pv"
+#line 653 "src/analyzer/Module.pv"
 bool Module__parse_functions(struct Module* self);
 
-#line 713 "src/analyzer/Module.pv"
+#line 685 "src/analyzer/Module.pv"
 bool Module__parse_functions_if_path(struct Module* self, struct str path);
 
-#line 719 "src/analyzer/Module.pv"
+#line 691 "src/analyzer/Module.pv"
 uint64_t Module__compute_declaration_fingerprint(struct Array_Token* tokens);
 
-#line 772 "src/analyzer/Module.pv"
+#line 744 "src/analyzer/Module.pv"
 uint64_t Module__declaration_fingerprint(struct Module* self);
 
-#line 779 "src/analyzer/Module.pv"
+#line 751 "src/analyzer/Module.pv"
 void Module__retokenize_for_bodies(struct Module* self);
 
-#line 934 "src/analyzer/Module.pv"
+#line 906 "src/analyzer/Module.pv"
 void Module__update_function_tokens(struct Module* self, struct str name, uintptr_t token_start, uintptr_t token_end);
 
-#line 954 "src/analyzer/Module.pv"
+#line 926 "src/analyzer/Module.pv"
 struct Type* Module__find_type(struct Module* self, struct str name, uintptr_t arity);
 
-#line 977 "src/analyzer/Module.pv"
+#line 949 "src/analyzer/Module.pv"
 struct Trait* Module__find_trait(struct Module* self, struct str name, uintptr_t arity);
 
-#line 989 "src/analyzer/Module.pv"
+#line 961 "src/analyzer/Module.pv"
 struct Type* Module__find_function(struct Module* self, struct str name);
 
-#line 1004 "src/analyzer/Module.pv"
+#line 976 "src/analyzer/Module.pv"
 struct Type* Module__find_value(struct Module* self, struct str name);
 
-#line 1023 "src/analyzer/Module.pv"
+#line 995 "src/analyzer/Module.pv"
 int64_t* Module__find_macro_value(struct Module* self, struct str name);
 
-#line 1031 "src/analyzer/Module.pv"
+#line 1003 "src/analyzer/Module.pv"
 struct Type* Module__find_make_type(struct Module* self, struct str name, struct Array_Type* usage_types);
 
-#line 1037 "src/analyzer/Module.pv"
+#line 1009 "src/analyzer/Module.pv"
 struct Primitive* Module__find_primitive(struct Module* self, struct str name);
 
 #endif

@@ -159,37 +159,9 @@ impl Module {
                 let path = context.expect(TokenType::String);
                 if path == null { return false; }
 
-                let includes = &self.root.includes_c;
-                if self.mode_cpp { includes = &self.root.includes_cpp; } 
-
-                let include_ptr = includes.find(&path.value);
-                let include: *Include = null;
-                if include_ptr != null { include = *include_ptr;}
-
-                if include == null {
-                    include = Include::new(self.root, path.value, self.mode_cpp);
-                    if include == null || !include.process() {
-                        let error = path.value;
-
-                        if include != null && include.error.length > 0 {
-                            context.error_token(path, include.error.ptr);
-                        } else {
-                            context.error_token_value(path, "Failed to process include", error);
-                        }
-
-                        include = null;
-                    }
-                }
-
-                if include != null {
-                    if include_ptr == null {
-                        includes.insert(path.value, include);
-                    }
-
-                    if self.includes.find(&path.value) == null {
-                        self.includes.insert(path.value, include);
-                    }
-                }
+                // Parsed on another thread while the modules are; added to
+                // this module's includes by Root.finish_includes.
+                self.root.add_include(self, path);
             } else if token.eq(TokenType::Keyword, "enum") {
                 let node: Enum = Enum::parse(context);
 

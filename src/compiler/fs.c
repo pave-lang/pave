@@ -363,3 +363,220 @@ int mem_file_drain(FILE *file, FILE *to) {
     rewind(file);
     return result;
 }
+
+// Jobs: a pool of threads (one per CPU, up to JOBS_MAX_THREADS) that runs
+// functions in the order they're queued. A job is waited for once, by
+// whoever queued it; waiting for one no thread has started runs it on the
+// waiting thread. At most as many jobs as there are threads are run ahead
+// of being waited for, so what they hold (a parsed header) doesn't pile up.
+
+#ifdef _WIN32
+    typedef SRWLOCK jobs_lock;
+    typedef CONDITION_VARIABLE jobs_cond;
+    #define JOBS_LOCK(jobs) AcquireSRWLockExclusive(&(jobs)->lock)
+    #define JOBS_UNLOCK(jobs) ReleaseSRWLockExclusive(&(jobs)->lock)
+    #define JOBS_WAIT(jobs, cond) SleepConditionVariableSRW(&(jobs)->cond, &(jobs)->lock, INFINITE, 0)
+    #define JOBS_WAKE_ALL(jobs, cond) WakeAllConditionVariable(&(jobs)->cond)
+    typedef HANDLE jobs_thread;
+#else
+    #include <pthread.h>
+    #include <unistd.h>
+    typedef pthread_mutex_t jobs_lock;
+    typedef pthread_cond_t jobs_cond;
+    #define JOBS_LOCK(jobs) pthread_mutex_lock(&(jobs)->lock)
+    #define JOBS_UNLOCK(jobs) pthread_mutex_unlock(&(jobs)->lock)
+    #define JOBS_WAIT(jobs, cond) pthread_cond_wait(&(jobs)->cond, &(jobs)->lock)
+    #define JOBS_WAKE_ALL(jobs, cond) pthread_cond_broadcast(&(jobs)->cond)
+    typedef pthread_t jobs_thread;
+#endif
+
+enum { JOB_QUEUED, JOB_RUNNING, JOB_DONE };
+
+struct pave_job_impl {
+    pave_job_fn fn;
+    pave_job_arg arg;
+    int state;
+    int on_thread;
+    struct pave_job_impl *next;
+};
+
+// A C++ header's parse holds ~90 MB until it's read: on ahiata, 16 ahead
+// costs 2.3 GB at most and 32 saves little more time for 3 GB.
+#define JOBS_MAX_THREADS 16
+
+struct pave_jobs_impl {
+    jobs_lock lock;
+    jobs_cond work;
+    jobs_cond done;
+    struct pave_job_impl *head;
+    struct pave_job_impl *tail;
+    int ahead;
+    int limit;
+    int stop;
+    int thread_count;
+    int max_threads;
+    jobs_thread threads[JOBS_MAX_THREADS];
+};
+
+static int jobs_cpu_count(void) {
+#ifdef _WIN32
+    DWORD count = GetActiveProcessorCount(ALL_PROCESSOR_GROUPS);
+    return count > 0 ? (int)count : 1;
+#else
+    long count = sysconf(_SC_NPROCESSORS_ONLN);
+    return count > 0 ? (int)count : 1;
+#endif
+}
+
+static void jobs_work(struct pave_jobs_impl *jobs) {
+    JOBS_LOCK(jobs);
+    for (;;) {
+        while (!jobs->stop && (jobs->head == NULL || jobs->ahead >= jobs->limit)) {
+            JOBS_WAIT(jobs, work);
+        }
+        struct pave_job_impl *job = jobs->head;
+        if (job == NULL) break;
+
+        jobs->head = job->next;
+        if (jobs->head == NULL) jobs->tail = NULL;
+        job->state = JOB_RUNNING;
+        job->on_thread = 1;
+        jobs->ahead += 1;
+        JOBS_UNLOCK(jobs);
+
+        job->fn(job->arg);
+
+        JOBS_LOCK(jobs);
+        job->state = JOB_DONE;
+        JOBS_WAKE_ALL(jobs, done);
+    }
+    JOBS_UNLOCK(jobs);
+}
+
+#ifdef _WIN32
+static DWORD WINAPI jobs_thread_main(LPVOID arg) {
+    jobs_work((struct pave_jobs_impl *)arg);
+    return 0;
+}
+#else
+static void *jobs_thread_main(void *arg) {
+    jobs_work((struct pave_jobs_impl *)arg);
+    return NULL;
+}
+#endif
+
+// Threads have 8 MB of stack, as a parser deep in a C++ header may need.
+static int jobs_spawn(struct pave_jobs_impl *jobs) {
+    size_t stack = 8 * 1024 * 1024;
+#ifdef _WIN32
+    HANDLE thread = CreateThread(NULL, stack, jobs_thread_main, jobs, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL);
+    if (thread == NULL) return 0;
+#else
+    pthread_attr_t attr;
+    pthread_attr_init(&attr);
+    pthread_attr_setstacksize(&attr, stack);
+    pthread_t thread;
+    int failed = pthread_create(&thread, &attr, jobs_thread_main, jobs);
+    pthread_attr_destroy(&attr);
+    if (failed) return 0;
+#endif
+    jobs->threads[jobs->thread_count++] = thread;
+    return 1;
+}
+
+pave_jobs jobs_new(void) {
+    struct pave_jobs_impl *jobs = calloc(1, sizeof(*jobs));
+    if (jobs == NULL) return NULL;
+#ifdef _WIN32
+    InitializeSRWLock(&jobs->lock);
+    InitializeConditionVariable(&jobs->work);
+    InitializeConditionVariable(&jobs->done);
+#else
+    pthread_mutex_init(&jobs->lock, NULL);
+    pthread_cond_init(&jobs->work, NULL);
+    pthread_cond_init(&jobs->done, NULL);
+#endif
+    int cpus = jobs_cpu_count();
+    jobs->max_threads = cpus < JOBS_MAX_THREADS ? cpus : JOBS_MAX_THREADS;
+    jobs->limit = jobs->max_threads;
+    return jobs;
+}
+
+// Queues fn(arg) and returns the job to wait for, or NULL if it couldn't
+// be queued: then fn has already run here.
+pave_job jobs_run(pave_jobs jobs, pave_job_fn fn, pave_job_arg arg) {
+    struct pave_job_impl *job = jobs != NULL ? calloc(1, sizeof(*job)) : NULL;
+    if (job == NULL) {
+        fn(arg);
+        return NULL;
+    }
+    job->fn = fn;
+    job->arg = arg;
+    job->state = JOB_QUEUED;
+
+    JOBS_LOCK(jobs);
+    if (jobs->tail != NULL) jobs->tail->next = job; else jobs->head = job;
+    jobs->tail = job;
+
+    if (jobs->thread_count < jobs->max_threads) jobs_spawn(jobs);
+    JOBS_WAKE_ALL(jobs, work);
+    JOBS_UNLOCK(jobs);
+    return job;
+}
+
+void jobs_wait(pave_jobs jobs, pave_job job) {
+    if (job == NULL) return;
+
+    JOBS_LOCK(jobs);
+    if (job->state == JOB_QUEUED) {
+        struct pave_job_impl *prev = NULL;
+        for (struct pave_job_impl *it = jobs->head; it != job; it = it->next) prev = it;
+        if (prev != NULL) prev->next = job->next; else jobs->head = job->next;
+        if (jobs->tail == job) jobs->tail = prev;
+        job->state = JOB_RUNNING;
+        JOBS_UNLOCK(jobs);
+
+        job->fn(job->arg);
+
+        free(job);
+        return;
+    }
+
+    while (job->state != JOB_DONE) {
+        JOBS_WAIT(jobs, done);
+    }
+    if (job->on_thread) {
+        jobs->ahead -= 1;
+        JOBS_WAKE_ALL(jobs, work);
+    }
+    JOBS_UNLOCK(jobs);
+    free(job);
+}
+
+// Runs what's still queued, then ends the threads. Every job queued
+// must have been waited for.
+void jobs_free(pave_jobs jobs) {
+    if (jobs == NULL) return;
+
+    JOBS_LOCK(jobs);
+    jobs->stop = 1;
+    jobs->limit = 1 << 30;
+    JOBS_WAKE_ALL(jobs, work);
+    JOBS_UNLOCK(jobs);
+
+    for (int i = 0; i < jobs->thread_count; i++) {
+#ifdef _WIN32
+        WaitForSingleObject(jobs->threads[i], INFINITE);
+        CloseHandle(jobs->threads[i]);
+#else
+        pthread_join(jobs->threads[i], NULL);
+#endif
+    }
+
+#ifndef _WIN32
+    pthread_mutex_destroy(&jobs->lock);
+    pthread_cond_destroy(&jobs->work);
+    pthread_cond_destroy(&jobs->done);
+#endif
+    free(jobs);
+}

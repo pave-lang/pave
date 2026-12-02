@@ -1,5 +1,6 @@
 #include "stdio.h"
 #include "string.h"
+#include "fs.h"
 
 use std
 use types
@@ -38,6 +39,19 @@ struct Root {
     cpp_types: HashMap<str, Type>,
     cpp_values: HashMap<str, Type>,
     mode_cpp: bool,
+    // Each `#include` the modules name, in the order they name them. A
+    // header's parse starts as a module names it, on `jobs`'s threads, and
+    // `finish_includes` reads them in this order once every module's parsed.
+    pending_includes: Array<PendingInclude>,
+    pending_includes_c: HashMap<str, &Include>,
+    pending_includes_cpp: HashMap<str, &Include>,
+    jobs: pave_jobs,
+}
+
+struct PendingInclude {
+    module: &Module,
+    token: &Token,
+    include: &Include,
 }
 
 impl Root {
@@ -74,6 +88,10 @@ impl Root {
             type_impls: Array<TypeImpl>::new(allocator),
             hack_type_impl: null,
             mode_cpp: false,
+            pending_includes: Array<PendingInclude>::new(allocator),
+            pending_includes_c: HashMap<str, &Include>::new(allocator),
+            pending_includes_cpp: HashMap<str, &Include>::new(allocator),
+            jobs: cast<pave_jobs>(0),
         };
 
         self.primitive_bool = self.add_primitive("bool");
@@ -172,7 +190,69 @@ impl Root {
             child.parse();
         }
 
+        self.finish_includes();
+
         return self;
+    }
+
+    // A module's `#include`: starts parsing the header, unless a module
+    // already named it in the same language.
+    fn add_include(&self, module: &Module, token: &Token) {
+        let pending = &self.pending_includes_c;
+        if module.mode_cpp { pending = &self.pending_includes_cpp; }
+
+        let include: *Include = null;
+        let include_ptr = pending.find(&token.value);
+        if include_ptr != null {
+            include = *include_ptr;
+        } else {
+            include = Include::new(self, token.value, module.mode_cpp);
+            if include == null {
+                module.context.error_token_value(token, "Failed to process include", token.value);
+                return;
+            }
+            include.start();
+            pending.insert(token.value, include);
+        }
+
+        self.pending_includes.append(PendingInclude { module, token, include });
+    }
+
+    // Reads each header the modules include, in the order they named them,
+    // and gives it to the modules that did; one that fails is an error at
+    // each `#include` naming it.
+    fn finish_includes(&self) {
+        for *pending in self.pending_includes {
+            let include = pending.include;
+            let module = pending.module;
+
+            if !include.finish() {
+                if include.error.length > 0 {
+                    module.context.error_token(pending.token, include.error.ptr);
+                } else {
+                    module.context.error_token_value(pending.token, "Failed to process include", pending.token.value);
+                }
+                continue;
+            }
+
+            let includes = &self.includes_c;
+            if include.mode_cpp { includes = &self.includes_cpp; }
+
+            if includes.find(&pending.token.value) == null {
+                includes.insert(pending.token.value, include);
+            }
+
+            if module.includes.find(&pending.token.value) == null {
+                module.includes.insert(pending.token.value, include);
+            }
+        }
+
+        self.pending_includes.clear();
+
+        if self.jobs != cast<pave_jobs>(0) {
+            jobs_free(self.jobs);
+            self.jobs = cast<pave_jobs>(0);
+        }
     }
 
     fn add_clang_arg(&self, arg: *const char) {

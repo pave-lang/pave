@@ -1,5 +1,6 @@
 #include "clang-c/Index.h"
 #include "string.h"
+#include "fs.h"
 
 use std
 use analyzer
@@ -18,6 +19,18 @@ struct Include {
     values: &HashMap<str, Type>,
     macro_values: HashMap<str, i64>,
     error: str,
+    // The parse `start` queues and `finish` waits for. `parse_job` runs on
+    // another thread, so it reads only these and calls only clang: nothing
+    // it does may allocate from the root's arena.
+    job: pave_job,
+    clang_args: Array<*const char>,
+    file_content: String,
+    unsaved: CXUnsavedFile,
+    index: CXIndex,
+    unit: CXTranslationUnit,
+    parse_result: CXErrorCode,
+    finished: bool,
+    success: bool,
 }
 
 impl Include {
@@ -32,6 +45,15 @@ impl Include {
             values: if mode_cpp { &root.cpp_values } else { root.allocator.store(&HashMap<str, Type>::new(root.allocator)) },
             macro_values: HashMap<str, i64>::new(root.allocator),
             error: str { ptr: null, length: 0 },
+            job: cast<pave_job>(0),
+            clang_args: Array<*const char>::new(root.allocator),
+            file_content: String::new(root.allocator),
+            unsaved: CXUnsavedFile { Filename: null, Contents: null, Length: 0 },
+            index: cast<CXIndex>(0),
+            unit: cast<CXTranslationUnit>(0),
+            parse_result: CXError_Success,
+            finished: false,
+            success: false,
         });
 
         if self == null {
@@ -109,74 +131,79 @@ impl Include {
         self.values.insert(name, Type::FunctionC(func_info));
     }
 
-    fn process(&self) -> bool {
+    // Queues the header's parse on the root's jobs; `finish` waits for it.
+    fn start(&self) {
         let root = self.root;
-        let clang_args = root.clang_args;
-        let release_clang_args = false;
+        self.clang_args = root.clang_args.clone(root.allocator);
 
-        let path = String::new(root.allocator);
-        path.append(self.path.slice(1, self.path.length - 1));
-
-        let file_content = String::new(root.allocator);
-        file_content.append("#include <");
-        file_content.append(path.as_str());
-        file_content.append(">");
+        self.file_content.append("#include <");
+        self.file_content.append(self.path.slice(1, self.path.length - 1));
+        self.file_content.append(">");
 
         let filename: *const char = "__temp.c";
         if self.mode_cpp {
             filename = "__temp.cpp";
-            clang_args = clang_args.clone(root.allocator);
             if root.cpp_std_arg != null {
-                clang_args.append(root.cpp_std_arg);
+                self.clang_args.append(root.cpp_std_arg);
             } else {
-                clang_args.append("-std=c++17");
+                self.clang_args.append("-std=c++17");
             }
-            release_clang_args = true;
         } else if root.c_std_arg != null {
-            clang_args = clang_args.clone(root.allocator);
-            clang_args.append(root.c_std_arg);
-            release_clang_args = true;
+            self.clang_args.append(root.c_std_arg);
         }
 
-        let unsaved = CXUnsavedFile {
+        self.unsaved = CXUnsavedFile {
             Filename: filename,
-            Contents: file_content.c_str(),
-            Length: file_content.length(),
+            Contents: self.file_content.c_str(),
+            Length: self.file_content.length(),
         };
 
-        let index = clang_createIndex(0, 0);
+        if root.jobs == cast<pave_jobs>(0) {
+            root.jobs = jobs_new();
+        }
+        self.job = jobs_run(root.jobs, Include::parse_job, self);
+    }
+
+    fn parse_job(arg: pave_job_arg) {
+        let self: &Include = arg;
+
+        self.index = clang_createIndex(0, 0);
+        if self.index == cast<CXIndex>(0) { return; }
+
+        self.parse_result = clang_parseTranslationUnit2(
+            self.index,
+            self.unsaved.Filename,
+            self.clang_args.data, self.clang_args.length,
+            &self.unsaved, 1,
+            CXTranslationUnit_None | CXTranslationUnit_DetailedPreprocessingRecord | CXTranslationUnit_Incomplete | CXTranslationUnit_SkipFunctionBodies,
+            &self.unit,
+        );
+    }
+
+    // Waits for the parse `start` queued, then reads what it declares, once:
+    // the first call's result is every call's.
+    fn finish(&self) -> bool {
+        if self.finished { return self.success; }
+        self.finished = true;
+
+        jobs_wait(self.root.jobs, self.job);
+        self.job = cast<pave_job>(0);
+        self.clang_args.release();
+
+        let index = self.index;
         if index == cast<CXIndex>(0) {
             self.root.error(self.path, 0, 0, 0, 0, "clang_createIndex failed\n");
             return false;
         }
 
-        let unit: CXTranslationUnit;
-        
-        let result: CXErrorCode = clang_parseTranslationUnit2(
-            index,
-            filename,
-            clang_args.data, clang_args.length,
-            &unsaved, 1,
-            CXTranslationUnit_None | CXTranslationUnit_DetailedPreprocessingRecord | CXTranslationUnit_Incomplete | CXTranslationUnit_SkipFunctionBodies,
-            &unit,
-        );
-
-        if release_clang_args {
-            clang_args.release();
-        }
-
-        /* if unit == 0 {
-            self.root.error(self.path, 0, 0, 0, 0, "clang_parseTranslationUnit failed\n");
-            return 0;
-        } */
-
+        let unit = self.unit;
         let success = true;
 
         if unit != cast<CXTranslationUnit>(0) {
             success = self.report_diagnostics(unit);
         }
 
-        match result {
+        match self.parse_result {
             CXError_Failure => {
                 if success {
                     self.root.error(self.path, 0, 0, 0, 0, "clang_parseTranslationUnit failed CXError_Failure");
@@ -205,9 +232,12 @@ impl Include {
 
         if unit != cast<CXTranslationUnit>(0) {
             clang_disposeTranslationUnit(unit);
+            self.unit = cast<CXTranslationUnit>(0);
         }
         clang_disposeIndex(index);
+        self.index = cast<CXIndex>(0);
 
+        self.success = success;
         return success;
     }
 
