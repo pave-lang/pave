@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE
-#define PAVE_TUPLE
+#ifndef PAVE_analyzer_types_Tuple_h
+#define PAVE_analyzer_types_Tuple_h
 
 #include <std/Array_Type.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_DEFER_STATEMENT
-#define PAVE_SLICE_DEFER_STATEMENT
+#ifndef PAVE_slice_DeferStatement_h
+#define PAVE_slice_DeferStatement_h
 
 #include <analyzer/statement/DeferStatement.h>
 #include <std/Iter_ref_DeferStatement.h>

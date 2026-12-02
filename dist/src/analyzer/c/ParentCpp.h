@@ -1,5 +1,5 @@
-#ifndef PAVE_PARENT_CPP
-#define PAVE_PARENT_CPP
+#ifndef PAVE_analyzer_c_ParentCpp_h
+#define PAVE_analyzer_c_ParentCpp_h
 
 #include <stdbool.h>
 

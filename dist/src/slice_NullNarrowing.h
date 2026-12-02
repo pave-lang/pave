@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_NULL_NARROWING
-#define PAVE_SLICE_NULL_NARROWING
+#ifndef PAVE_slice_NullNarrowing_h
+#define PAVE_slice_NullNarrowing_h
 
 #include <analyzer/expression/NullNarrowing.h>
 #include <std/Iter_ref_NullNarrowing.h>

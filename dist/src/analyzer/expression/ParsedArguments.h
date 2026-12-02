@@ -1,5 +1,5 @@
-#ifndef PAVE_PARSED_ARGUMENTS
-#define PAVE_PARSED_ARGUMENTS
+#ifndef PAVE_analyzer_expression_ParsedArguments_h
+#define PAVE_analyzer_expression_ParsedArguments_h
 
 #include <std/Array_InvokeArgument.h>
 #include <std/Array_Position.h>

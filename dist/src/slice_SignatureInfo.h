@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_SIGNATURE_INFO
-#define PAVE_SLICE_SIGNATURE_INFO
+#ifndef PAVE_slice_SignatureInfo_h
+#define PAVE_slice_SignatureInfo_h
 
 #include <analyzer/SignatureInfo.h>
 #include <std/Iter_ref_SignatureInfo.h>

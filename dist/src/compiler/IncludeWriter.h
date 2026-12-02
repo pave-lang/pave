@@ -1,5 +1,5 @@
-#ifndef PAVE_INCLUDE_WRITER
-#define PAVE_INCLUDE_WRITER
+#ifndef PAVE_compiler_IncludeWriter_h
+#define PAVE_compiler_IncludeWriter_h
 
 #include <stdbool.h>
 

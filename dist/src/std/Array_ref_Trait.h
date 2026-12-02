@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_TRAIT
-#define PAVE_ARRAY_REF_TRAIT
+#ifndef PAVE_std_Array_ref_Trait_h
+#define PAVE_std_Array_ref_Trait_h
 
 #include <stdint.h>
 #include <stdbool.h>

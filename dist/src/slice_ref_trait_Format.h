@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_TRAIT_FORMAT
-#define PAVE_SLICE_REF_TRAIT_FORMAT
+#ifndef PAVE_slice_ref_trait_Format_h
+#define PAVE_slice_ref_trait_Format_h
 
 #include <std/trait_Format.h>
 #include <std/Iter_ref_ref_trait_Format.h>

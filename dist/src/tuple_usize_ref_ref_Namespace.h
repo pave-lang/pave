@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_REF_NAMESPACE
-#define PAVE_TUPLE_USIZE_REF_REF_NAMESPACE
+#ifndef PAVE_tuple_usize_ref_ref_Namespace_h
+#define PAVE_tuple_usize_ref_ref_Namespace_h
 
 #include <stdint.h>
 

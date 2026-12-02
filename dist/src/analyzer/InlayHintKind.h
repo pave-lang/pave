@@ -1,5 +1,5 @@
-#ifndef PAVE_INLAY_HINT_KIND
-#define PAVE_INLAY_HINT_KIND
+#ifndef PAVE_analyzer_InlayHintKind_h
+#define PAVE_analyzer_InlayHintKind_h
 
 #line 22 "src/analyzer/Analysis.pv"
 enum InlayHintKind {

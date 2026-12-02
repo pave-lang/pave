@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_I32
-#define PAVE_SLICE_I32
+#ifndef PAVE_slice_i32_h
+#define PAVE_slice_i32_h
 
 #include <stdint.h>
 

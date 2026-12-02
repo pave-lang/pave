@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_TYPE_IMPL
-#define PAVE_SLICE_TYPE_IMPL
+#ifndef PAVE_slice_TypeImpl_h
+#define PAVE_slice_TypeImpl_h
 
 #include <analyzer/types/TypeImpl.h>
 #include <std/Iter_ref_TypeImpl.h>

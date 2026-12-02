@@ -1,5 +1,5 @@
-#ifndef PAVE_INDIRECT_TYPE
-#define PAVE_INDIRECT_TYPE
+#ifndef PAVE_analyzer_types_IndirectType_h
+#define PAVE_analyzer_types_IndirectType_h
 
 #line 8 "src/analyzer/types/Type.pv"
 enum IndirectType {

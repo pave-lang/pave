@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_TYPE_IMPL
-#define PAVE_ARRAY_TYPE_IMPL
+#ifndef PAVE_std_Array_TypeImpl_h
+#define PAVE_std_Array_TypeImpl_h
 
 #include <stdint.h>
 #include <stdbool.h>

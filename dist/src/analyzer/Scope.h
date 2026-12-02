@@ -1,5 +1,5 @@
-#ifndef PAVE_SCOPE
-#define PAVE_SCOPE
+#ifndef PAVE_analyzer_Scope_h
+#define PAVE_analyzer_Scope_h
 
 #include <std/HashMap_str_Type.h>
 #include <std/HashMap_str_ref_Token.h>

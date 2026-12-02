@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_STR
-#define PAVE_TUPLE_STR_STR
+#ifndef PAVE_tuple_str_str_h
+#define PAVE_tuple_str_str_h
 
 #include <std/str.h>
 struct tuple_str_str {

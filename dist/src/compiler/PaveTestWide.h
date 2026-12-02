@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_TEST_WIDE
-#define PAVE_PAVE_TEST_WIDE
+#ifndef PAVE_compiler_PaveTestWide_h
+#define PAVE_compiler_PaveTestWide_h
 
 #include <stdint.h>
 

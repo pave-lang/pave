@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_SET_USIZE
-#define PAVE_HASH_SET_USIZE
+#ifndef PAVE_std_HashSet_usize_h
+#define PAVE_std_HashSet_usize_h
 
 #include <stdint.h>
 #include <stdbool.h>

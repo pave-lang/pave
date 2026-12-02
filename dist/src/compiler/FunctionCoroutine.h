@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_COROUTINE
-#define PAVE_FUNCTION_COROUTINE
+#ifndef PAVE_compiler_FunctionCoroutine_h
+#define PAVE_compiler_FunctionCoroutine_h
 
 #include <stdint.h>
 

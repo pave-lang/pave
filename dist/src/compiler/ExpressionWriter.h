@@ -1,5 +1,5 @@
-#ifndef PAVE_EXPRESSION_WRITER
-#define PAVE_EXPRESSION_WRITER
+#ifndef PAVE_compiler_ExpressionWriter_h
+#define PAVE_compiler_ExpressionWriter_h
 
 #include <stdint.h>
 #include <stdbool.h>

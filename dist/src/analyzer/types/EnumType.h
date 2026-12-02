@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_TYPE
-#define PAVE_ENUM_TYPE
+#ifndef PAVE_analyzer_types_EnumType_h
+#define PAVE_analyzer_types_EnumType_h
 
 #line 20 "src/analyzer/types/Enum.pv"
 enum EnumType {

@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_COLLISION_KEY
-#define PAVE_HASH_MAP_COLLISION_KEY
+#ifndef PAVE_std_HashMapCollisionKey_h
+#define PAVE_std_HashMapCollisionKey_h
 
 #include <stdint.h>
 #include <stdbool.h>

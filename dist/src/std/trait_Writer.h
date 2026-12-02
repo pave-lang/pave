@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_WRITER
-#define PAVE_TRAIT_WRITER
+#ifndef PAVE_std_trait_Writer_h
+#define PAVE_std_trait_Writer_h
 
 #include <std/str.h>
 

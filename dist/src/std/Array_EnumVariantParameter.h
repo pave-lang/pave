@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_ENUM_VARIANT_PARAMETER
-#define PAVE_ARRAY_ENUM_VARIANT_PARAMETER
+#ifndef PAVE_std_Array_EnumVariantParameter_h
+#define PAVE_std_Array_EnumVariantParameter_h
 
 #include <stdint.h>
 #include <stdbool.h>

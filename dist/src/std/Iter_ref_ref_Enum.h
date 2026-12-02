@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_REF_ENUM
-#define PAVE_ITER_REF_REF_ENUM
+#ifndef PAVE_std_Iter_ref_ref_Enum_h
+#define PAVE_std_Iter_ref_ref_Enum_h
 
 #include <stdint.h>
 #include <stdbool.h>

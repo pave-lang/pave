@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_FOR_VARIABLE
-#define PAVE_TUPLE_USIZE_REF_FOR_VARIABLE
+#ifndef PAVE_tuple_usize_ref_ForVariable_h
+#define PAVE_tuple_usize_ref_ForVariable_h
 
 #include <stdint.h>
 

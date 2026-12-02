@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_CONTEXT
-#define PAVE_FUNCTION_CONTEXT
+#ifndef PAVE_compiler_FunctionContext_h
+#define PAVE_compiler_FunctionContext_h
 
 #include <stdbool.h>
 #include <stdint.h>

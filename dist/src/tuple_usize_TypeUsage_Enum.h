@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_TYPE_USAGE_ENUM
-#define PAVE_TUPLE_USIZE_TYPE_USAGE_ENUM
+#ifndef PAVE_tuple_usize_TypeUsage_Enum_h
+#define PAVE_tuple_usize_TypeUsage_Enum_h
 
 #include <stdint.h>
 

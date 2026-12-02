@@ -1,5 +1,5 @@
-#ifndef PAVE_YIELD_STATEMENT
-#define PAVE_YIELD_STATEMENT
+#ifndef PAVE_analyzer_statement_YieldStatement_h
+#define PAVE_analyzer_statement_YieldStatement_h
 
 struct Expression;
 

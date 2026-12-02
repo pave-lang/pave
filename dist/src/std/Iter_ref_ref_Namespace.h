@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_REF_NAMESPACE
-#define PAVE_ITER_REF_REF_NAMESPACE
+#ifndef PAVE_std_Iter_ref_ref_Namespace_h
+#define PAVE_std_Iter_ref_ref_Namespace_h
 
 #include <stdint.h>
 #include <stdbool.h>

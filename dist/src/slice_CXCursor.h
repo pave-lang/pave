@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_CXCURSOR
-#define PAVE_SLICE_CXCURSOR
+#ifndef PAVE_slice_CXCursor_h
+#define PAVE_slice_CXCursor_h
 
 #include <clang-c/Index.h>
 #include <std/Iter_ref_CXCursor.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_ARRAY_REF_STRUCT
-#define PAVE_HASH_MAP_BUCKET_STR_ARRAY_REF_STRUCT
+#ifndef PAVE_std_HashMapBucket_str_Array_ref_Struct_h
+#define PAVE_std_HashMapBucket_str_Array_ref_Struct_h
 
 #include <std/str.h>
 #include <std/Array_ref_Struct.h>

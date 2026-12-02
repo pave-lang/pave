@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_BOOL
-#define PAVE_HASH_MAP_BUCKET_STR_BOOL
+#ifndef PAVE_std_HashMapBucket_str_bool_h
+#define PAVE_std_HashMapBucket_str_bool_h
 
 #include <stdbool.h>
 

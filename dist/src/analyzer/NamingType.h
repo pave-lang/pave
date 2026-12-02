@@ -1,5 +1,5 @@
-#ifndef PAVE_NAMING_TYPE
-#define PAVE_NAMING_TYPE
+#ifndef PAVE_analyzer_NamingType_h
+#define PAVE_analyzer_NamingType_h
 
 #line 8 "src/analyzer/Naming.pv"
 enum NamingType {

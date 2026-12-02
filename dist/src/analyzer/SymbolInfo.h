@@ -1,5 +1,5 @@
-#ifndef PAVE_SYMBOL_INFO
-#define PAVE_SYMBOL_INFO
+#ifndef PAVE_analyzer_SymbolInfo_h
+#define PAVE_analyzer_SymbolInfo_h
 
 #include <analyzer/Range.h>
 #include <std/str.h>

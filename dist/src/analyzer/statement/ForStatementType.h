@@ -1,5 +1,5 @@
-#ifndef PAVE_FOR_STATEMENT_TYPE
-#define PAVE_FOR_STATEMENT_TYPE
+#ifndef PAVE_analyzer_statement_ForStatementType_h
+#define PAVE_analyzer_statement_ForStatementType_h
 
 struct Expression;
 #line 4 "src/analyzer/statement/ForStatementType.pv"

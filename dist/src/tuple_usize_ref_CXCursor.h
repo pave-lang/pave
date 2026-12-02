@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_CXCURSOR
-#define PAVE_TUPLE_USIZE_REF_CXCURSOR
+#ifndef PAVE_tuple_usize_ref_CXCursor_h
+#define PAVE_tuple_usize_ref_CXCursor_h
 
 #include <stdint.h>
 

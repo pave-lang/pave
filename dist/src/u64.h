@@ -1,5 +1,5 @@
-#ifndef PAVE_U64
-#define PAVE_U64
+#ifndef PAVE_u64_h
+#define PAVE_u64_h
 
 #include <stdint.h>
 #include <stdbool.h>

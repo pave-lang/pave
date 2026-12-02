@@ -1,5 +1,5 @@
-#ifndef PAVE_F32
-#define PAVE_F32
+#ifndef PAVE_f32_h
+#define PAVE_f32_h
 
 #include <std/trait_Hash.h>
 #include <std/Hash.h>

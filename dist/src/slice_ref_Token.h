@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_TOKEN
-#define PAVE_SLICE_REF_TOKEN
+#ifndef PAVE_slice_ref_Token_h
+#define PAVE_slice_ref_Token_h
 
 #include <std/Iter_ref_ref_Token.h>
 struct Token;

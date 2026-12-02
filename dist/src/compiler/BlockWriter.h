@@ -1,5 +1,5 @@
-#ifndef PAVE_BLOCK_WRITER
-#define PAVE_BLOCK_WRITER
+#ifndef PAVE_compiler_BlockWriter_h
+#define PAVE_compiler_BlockWriter_h
 
 #include <stdbool.h>
 #include <stdint.h>

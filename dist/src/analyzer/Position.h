@@ -1,5 +1,5 @@
-#ifndef PAVE_POSITION
-#define PAVE_POSITION
+#ifndef PAVE_analyzer_Position_h
+#define PAVE_analyzer_Position_h
 
 #include <stdint.h>
 

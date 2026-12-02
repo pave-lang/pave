@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_CHAR
-#define PAVE_SLICE_CHAR
+#ifndef PAVE_slice_char_h
+#define PAVE_slice_char_h
 
 #include <std/Iter_ref_char.h>
 struct slice_char { char* data; uintptr_t length; };

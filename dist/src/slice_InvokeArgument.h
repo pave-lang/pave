@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_INVOKE_ARGUMENT
-#define PAVE_SLICE_INVOKE_ARGUMENT
+#ifndef PAVE_slice_InvokeArgument_h
+#define PAVE_slice_InvokeArgument_h
 
 #include <analyzer/expression/InvokeArgument.h>
 #include <std/Iter_ref_InvokeArgument.h>

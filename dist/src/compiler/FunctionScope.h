@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_SCOPE
-#define PAVE_FUNCTION_SCOPE
+#ifndef PAVE_compiler_FunctionScope_h
+#define PAVE_compiler_FunctionScope_h
 
 #include <stdbool.h>
 #include <stdint.h>

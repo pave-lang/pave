@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_REF_NAMESPACE
-#define PAVE_TUPLE_STR_REF_NAMESPACE
+#ifndef PAVE_tuple_str_ref_Namespace_h
+#define PAVE_tuple_str_ref_Namespace_h
 
 #include <std/str.h>
 struct Namespace;

@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_REF_PRIMITIVE
-#define PAVE_HASH_MAP_ITER_STR_REF_PRIMITIVE
+#ifndef PAVE_std_HashMapIter_str_ref_Primitive_h
+#define PAVE_std_HashMapIter_str_ref_Primitive_h
 
 #include <stdbool.h>
 

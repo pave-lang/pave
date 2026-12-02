@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ARRAY_REF_STRUCT
-#define PAVE_TUPLE_STR_ARRAY_REF_STRUCT
+#ifndef PAVE_tuple_str_Array_ref_Struct_h
+#define PAVE_tuple_str_Array_ref_Struct_h
 
 #include <std/str.h>
 #include <std/Array_ref_Struct.h>

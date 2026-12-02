@@ -1,5 +1,5 @@
-#ifndef PAVE_ELSE_STATEMENT
-#define PAVE_ELSE_STATEMENT
+#ifndef PAVE_analyzer_statement_ElseStatement_h
+#define PAVE_analyzer_statement_ElseStatement_h
 
 struct MatchPattern;
 struct Expression;

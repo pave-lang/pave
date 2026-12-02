@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_USAGE_CONTEXT
-#define PAVE_ARRAY_REF_USAGE_CONTEXT
+#ifndef PAVE_std_Array_ref_UsageContext_h
+#define PAVE_std_Array_ref_UsageContext_h
 
 #include <stdint.h>
 #include <stdbool.h>

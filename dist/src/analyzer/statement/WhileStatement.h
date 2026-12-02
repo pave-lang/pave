@@ -1,5 +1,5 @@
-#ifndef PAVE_WHILE_STATEMENT
-#define PAVE_WHILE_STATEMENT
+#ifndef PAVE_analyzer_statement_WhileStatement_h
+#define PAVE_analyzer_statement_WhileStatement_h
 
 struct Expression;
 struct Block;

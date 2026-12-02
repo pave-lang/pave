@@ -1,5 +1,5 @@
-#ifndef PAVE_NULL_NARROWING
-#define PAVE_NULL_NARROWING
+#ifndef PAVE_analyzer_expression_NullNarrowing_h
+#define PAVE_analyzer_expression_NullNarrowing_h
 
 #include <std/str.h>
 struct Type;

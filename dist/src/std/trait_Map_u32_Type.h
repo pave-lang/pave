@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_U32_TYPE
-#define PAVE_TRAIT_MAP_U32_TYPE
+#ifndef PAVE_std_trait_Map_u32_Type_h
+#define PAVE_std_trait_Map_u32_Type_h
 
 #include <stdint.h>
 #include <stdbool.h>

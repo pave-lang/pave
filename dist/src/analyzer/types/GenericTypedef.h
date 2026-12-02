@@ -1,5 +1,5 @@
-#ifndef PAVE_GENERIC_TYPEDEF
-#define PAVE_GENERIC_TYPEDEF
+#ifndef PAVE_analyzer_types_GenericTypedef_h
+#define PAVE_analyzer_types_GenericTypedef_h
 
 #include <std/str.h>
 struct Generic;

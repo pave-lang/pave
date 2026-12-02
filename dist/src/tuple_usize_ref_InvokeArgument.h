@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_INVOKE_ARGUMENT
-#define PAVE_TUPLE_USIZE_REF_INVOKE_ARGUMENT
+#ifndef PAVE_tuple_usize_ref_InvokeArgument_h
+#define PAVE_tuple_usize_ref_InvokeArgument_h
 
 #include <stdint.h>
 

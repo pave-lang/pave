@@ -1,5 +1,5 @@
-#ifndef PAVE_RANGE_USIZE
-#define PAVE_RANGE_USIZE
+#ifndef PAVE_std_Range_usize_h
+#define PAVE_std_Range_usize_h
 
 #include <stdint.h>
 

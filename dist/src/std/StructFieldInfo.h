@@ -1,5 +1,5 @@
-#ifndef PAVE_STRUCT_FIELD_INFO
-#define PAVE_STRUCT_FIELD_INFO
+#ifndef PAVE_std_StructFieldInfo_h
+#define PAVE_std_StructFieldInfo_h
 
 #include <stdint.h>
 

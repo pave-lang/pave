@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_STRUCT_FIELD_INFO
-#define PAVE_SLICE_STRUCT_FIELD_INFO
+#ifndef PAVE_slice_StructFieldInfo_h
+#define PAVE_slice_StructFieldInfo_h
 
 #include <std/StructFieldInfo.h>
 #include <std/Iter_ref_StructFieldInfo.h>

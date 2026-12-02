@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_ENUM_CVALUE
-#define PAVE_HASH_MAP_ITER_STR_ENUM_CVALUE
+#ifndef PAVE_std_HashMapIter_str_EnumCValue_h
+#define PAVE_std_HashMapIter_str_EnumCValue_h
 
 #include <stdbool.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_INVOKE_ARGUMENT
-#define PAVE_INVOKE_ARGUMENT
+#ifndef PAVE_analyzer_expression_InvokeArgument_h
+#define PAVE_analyzer_expression_InvokeArgument_h
 
 struct Token;
 struct Expression;

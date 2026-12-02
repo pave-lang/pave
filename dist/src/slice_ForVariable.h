@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_FOR_VARIABLE
-#define PAVE_SLICE_FOR_VARIABLE
+#ifndef PAVE_slice_ForVariable_h
+#define PAVE_slice_ForVariable_h
 
 #include <analyzer/statement/ForVariable.h>
 #include <std/Iter_ref_ForVariable.h>

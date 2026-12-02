@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CIMPL_ALIAS
-#define PAVE_PAVE_CIMPL_ALIAS
+#ifndef PAVE_PaveCImplAlias_h
+#define PAVE_PaveCImplAlias_h
 
 #include "c_struct_impl_test.h"
 #include "assert.h"

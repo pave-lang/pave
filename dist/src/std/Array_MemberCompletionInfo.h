@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_MEMBER_COMPLETION_INFO
-#define PAVE_ARRAY_MEMBER_COMPLETION_INFO
+#ifndef PAVE_std_Array_MemberCompletionInfo_h
+#define PAVE_std_Array_MemberCompletionInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

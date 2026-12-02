@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_REF_TOKEN
-#define PAVE_TRAIT_MAP_STR_REF_TOKEN
+#ifndef PAVE_std_trait_Map_str_ref_Token_h
+#define PAVE_std_trait_Map_str_ref_Token_h
 
 #include <stdbool.h>
 

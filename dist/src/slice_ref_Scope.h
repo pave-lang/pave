@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_SCOPE
-#define PAVE_SLICE_REF_SCOPE
+#ifndef PAVE_slice_ref_Scope_h
+#define PAVE_slice_ref_Scope_h
 
 #include <std/Iter_ref_ref_Scope.h>
 struct Scope;

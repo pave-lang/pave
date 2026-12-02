@@ -1,5 +1,5 @@
-#ifndef PAVE_SEQUENCE_TYPE
-#define PAVE_SEQUENCE_TYPE
+#ifndef PAVE_analyzer_types_SequenceType_h
+#define PAVE_analyzer_types_SequenceType_h
 
 struct Expression;
 #line 53 "src/analyzer/types/Type.pv"

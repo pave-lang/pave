@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_ARRAY_REF_ENUM
-#define PAVE_TRAIT_MAP_STR_ARRAY_REF_ENUM
+#ifndef PAVE_std_trait_Map_str_Array_ref_Enum_h
+#define PAVE_std_trait_Map_str_Array_ref_Enum_h
 
 #include <stdbool.h>
 

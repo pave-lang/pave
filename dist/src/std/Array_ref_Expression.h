@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_EXPRESSION
-#define PAVE_ARRAY_REF_EXPRESSION
+#ifndef PAVE_std_Array_ref_Expression_h
+#define PAVE_std_Array_ref_Expression_h
 
 #include <stdint.h>
 #include <stdbool.h>

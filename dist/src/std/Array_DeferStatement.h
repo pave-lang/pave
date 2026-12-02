@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_DEFER_STATEMENT
-#define PAVE_ARRAY_DEFER_STATEMENT
+#ifndef PAVE_std_Array_DeferStatement_h
+#define PAVE_std_Array_DeferStatement_h
 
 #include <stdint.h>
 #include <stdbool.h>

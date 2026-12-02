@@ -1,5 +1,5 @@
-#ifndef PAVE_NAMING
-#define PAVE_NAMING
+#ifndef PAVE_analyzer_Naming_h
+#define PAVE_analyzer_Naming_h
 
 #include <analyzer/NamingType.h>
 #include <std/str.h>

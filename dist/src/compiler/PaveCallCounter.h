@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CALL_COUNTER
-#define PAVE_PAVE_CALL_COUNTER
+#ifndef PAVE_compiler_PaveCallCounter_h
+#define PAVE_compiler_PaveCallCounter_h
 
 #include <stdint.h>
 

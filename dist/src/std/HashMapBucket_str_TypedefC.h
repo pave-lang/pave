@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_TYPEDEF_C
-#define PAVE_HASH_MAP_BUCKET_STR_TYPEDEF_C
+#ifndef PAVE_std_HashMapBucket_str_TypedefC_h
+#define PAVE_std_HashMapBucket_str_TypedefC_h
 
 #include <std/str.h>
 #include <analyzer/c/TypedefC.h>

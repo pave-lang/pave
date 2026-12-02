@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_INVOKE_ARGUMENT
-#define PAVE_ARRAY_INVOKE_ARGUMENT
+#ifndef PAVE_std_Array_InvokeArgument_h
+#define PAVE_std_Array_InvokeArgument_h
 
 #include <stdint.h>
 #include <stdbool.h>

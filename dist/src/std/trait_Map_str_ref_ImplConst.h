@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_REF_IMPL_CONST
-#define PAVE_TRAIT_MAP_STR_REF_IMPL_CONST
+#ifndef PAVE_std_trait_Map_str_ref_ImplConst_h
+#define PAVE_std_trait_Map_str_ref_ImplConst_h
 
 #include <stdbool.h>
 

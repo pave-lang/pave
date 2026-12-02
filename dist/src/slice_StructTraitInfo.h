@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_STRUCT_TRAIT_INFO
-#define PAVE_SLICE_STRUCT_TRAIT_INFO
+#ifndef PAVE_slice_StructTraitInfo_h
+#define PAVE_slice_StructTraitInfo_h
 
 #include <std/StructTraitInfo.h>
 #include <std/Iter_ref_StructTraitInfo.h>

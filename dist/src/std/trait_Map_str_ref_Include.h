@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_REF_INCLUDE
-#define PAVE_TRAIT_MAP_STR_REF_INCLUDE
+#ifndef PAVE_std_trait_Map_str_ref_Include_h
+#define PAVE_std_trait_Map_str_ref_Include_h
 
 #include <stdbool.h>
 

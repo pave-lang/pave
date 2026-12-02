@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_SYMBOL_INFO
-#define PAVE_ITER_REF_SYMBOL_INFO
+#ifndef PAVE_std_Iter_ref_SymbolInfo_h
+#define PAVE_std_Iter_ref_SymbolInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

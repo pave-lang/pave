@@ -1,5 +1,5 @@
-#ifndef PAVE_IMPL_CONST
-#define PAVE_IMPL_CONST
+#ifndef PAVE_analyzer_ImplConst_h
+#define PAVE_analyzer_ImplConst_h
 
 #include <stdint.h>
 #include <stdbool.h>

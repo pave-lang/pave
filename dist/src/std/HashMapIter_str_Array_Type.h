@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_ARRAY_TYPE
-#define PAVE_HASH_MAP_ITER_STR_ARRAY_TYPE
+#ifndef PAVE_std_HashMapIter_str_Array_Type_h
+#define PAVE_std_HashMapIter_str_Array_Type_h
 
 #include <stdbool.h>
 

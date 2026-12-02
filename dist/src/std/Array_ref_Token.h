@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_TOKEN
-#define PAVE_ARRAY_REF_TOKEN
+#ifndef PAVE_std_Array_ref_Token_h
+#define PAVE_std_Array_ref_Token_h
 
 #include <stdint.h>
 #include <stdbool.h>

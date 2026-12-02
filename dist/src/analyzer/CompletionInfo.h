@@ -1,5 +1,5 @@
-#ifndef PAVE_COMPLETION_INFO
-#define PAVE_COMPLETION_INFO
+#ifndef PAVE_analyzer_CompletionInfo_h
+#define PAVE_analyzer_CompletionInfo_h
 
 #include <stdint.h>
 

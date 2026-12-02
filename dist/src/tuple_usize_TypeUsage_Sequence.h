@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_TYPE_USAGE_SEQUENCE
-#define PAVE_TUPLE_USIZE_TYPE_USAGE_SEQUENCE
+#ifndef PAVE_tuple_usize_TypeUsage_Sequence_h
+#define PAVE_tuple_usize_TypeUsage_Sequence_h
 
 #include <stdint.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_REF_MODULE
-#define PAVE_HASH_MAP_BUCKET_STR_REF_MODULE
+#ifndef PAVE_std_HashMapBucket_str_ref_Module_h
+#define PAVE_std_HashMapBucket_str_ref_Module_h
 
 #include <std/str.h>
 struct Module;

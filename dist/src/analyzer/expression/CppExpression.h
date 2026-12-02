@@ -1,5 +1,5 @@
-#ifndef PAVE_CPP_EXPRESSION
-#define PAVE_CPP_EXPRESSION
+#ifndef PAVE_analyzer_expression_CppExpression_h
+#define PAVE_analyzer_expression_CppExpression_h
 
 struct Expression;
 #line 1 "src/analyzer/expression/CppExpression.pv"

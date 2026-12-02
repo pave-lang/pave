@@ -1,5 +1,5 @@
-#ifndef PAVE_STRUCT_CFIELD
-#define PAVE_STRUCT_CFIELD
+#ifndef PAVE_analyzer_c_StructCField_h
+#define PAVE_analyzer_c_StructCField_h
 
 #include <std/str.h>
 #include <analyzer/types/Type.h>

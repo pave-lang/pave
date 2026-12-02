@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_REF_IMPL_CONST
-#define PAVE_TUPLE_STR_REF_IMPL_CONST
+#ifndef PAVE_tuple_str_ref_ImplConst_h
+#define PAVE_tuple_str_ref_ImplConst_h
 
 #include <std/str.h>
 struct ImplConst;

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_GENERIC
-#define PAVE_ITER_REF_GENERIC
+#ifndef PAVE_std_Iter_ref_Generic_h
+#define PAVE_std_Iter_ref_Generic_h
 
 #include <stdint.h>
 #include <stdbool.h>

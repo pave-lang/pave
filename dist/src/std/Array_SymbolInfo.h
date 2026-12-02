@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_SYMBOL_INFO
-#define PAVE_ARRAY_SYMBOL_INFO
+#ifndef PAVE_std_Array_SymbolInfo_h
+#define PAVE_std_Array_SymbolInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

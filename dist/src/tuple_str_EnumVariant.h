@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ENUM_VARIANT
-#define PAVE_TUPLE_STR_ENUM_VARIANT
+#ifndef PAVE_tuple_str_EnumVariant_h
+#define PAVE_tuple_str_EnumVariant_h
 
 #include <std/str.h>
 #include <analyzer/types/EnumVariant.h>

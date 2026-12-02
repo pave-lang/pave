@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_TYPE_USAGE_STRUCT
-#define PAVE_TUPLE_USIZE_TYPE_USAGE_STRUCT
+#ifndef PAVE_tuple_usize_TypeUsage_Struct_h
+#define PAVE_tuple_usize_TypeUsage_Struct_h
 
 #include <stdint.h>
 

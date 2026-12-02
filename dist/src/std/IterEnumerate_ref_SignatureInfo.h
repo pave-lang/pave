@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_SIGNATURE_INFO
-#define PAVE_ITER_ENUMERATE_REF_SIGNATURE_INFO
+#ifndef PAVE_std_IterEnumerate_ref_SignatureInfo_h
+#define PAVE_std_IterEnumerate_ref_SignatureInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

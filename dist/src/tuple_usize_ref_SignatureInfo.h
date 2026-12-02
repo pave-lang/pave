@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_SIGNATURE_INFO
-#define PAVE_TUPLE_USIZE_REF_SIGNATURE_INFO
+#ifndef PAVE_tuple_usize_ref_SignatureInfo_h
+#define PAVE_tuple_usize_ref_SignatureInfo_h
 
 #include <stdint.h>
 

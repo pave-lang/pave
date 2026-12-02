@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_BOOL
-#define PAVE_TUPLE_STR_BOOL
+#ifndef PAVE_tuple_str_bool_h
+#define PAVE_tuple_str_bool_h
 
 #include <stdbool.h>
 

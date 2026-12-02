@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ITER_I32
-#define PAVE_TRAIT_ITER_I32
+#ifndef PAVE_std_trait_Iter_i32_h
+#define PAVE_std_trait_Iter_i32_h
 
 #include <stdbool.h>
 #include <stdint.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_I32
-#define PAVE_ITER_ENUMERATE_I32
+#ifndef PAVE_std_IterEnumerate_i32_h
+#define PAVE_std_IterEnumerate_i32_h
 
 #include <stdint.h>
 #include <stdbool.h>

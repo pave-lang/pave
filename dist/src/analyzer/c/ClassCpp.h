@@ -1,5 +1,5 @@
-#ifndef PAVE_CLASS_CPP
-#define PAVE_CLASS_CPP
+#ifndef PAVE_analyzer_c_ClassCpp_h
+#define PAVE_analyzer_c_ClassCpp_h
 
 #include <stdbool.h>
 

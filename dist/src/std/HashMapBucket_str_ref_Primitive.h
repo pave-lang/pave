@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_REF_PRIMITIVE
-#define PAVE_HASH_MAP_BUCKET_STR_REF_PRIMITIVE
+#ifndef PAVE_std_HashMapBucket_str_ref_Primitive_h
+#define PAVE_std_HashMapBucket_str_ref_Primitive_h
 
 #include <std/str.h>
 struct Primitive;

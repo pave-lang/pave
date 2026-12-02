@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_IMPL
-#define PAVE_SLICE_REF_IMPL
+#ifndef PAVE_slice_ref_Impl_h
+#define PAVE_slice_ref_Impl_h
 
 #include <std/Iter_ref_ref_Impl.h>
 struct Impl;

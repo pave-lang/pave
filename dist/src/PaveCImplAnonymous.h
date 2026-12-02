@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CIMPL_ANONYMOUS
-#define PAVE_PAVE_CIMPL_ANONYMOUS
+#ifndef PAVE_PaveCImplAnonymous_h
+#define PAVE_PaveCImplAnonymous_h
 
 #include "c_struct_impl_test.h"
 #include "assert.h"

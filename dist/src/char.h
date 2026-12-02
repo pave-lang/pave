@@ -1,5 +1,5 @@
-#ifndef PAVE_CHAR
-#define PAVE_CHAR
+#ifndef PAVE_char_h
+#define PAVE_char_h
 
 #include <stdbool.h>
 

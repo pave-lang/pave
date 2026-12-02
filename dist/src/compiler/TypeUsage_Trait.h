@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_USAGE_TRAIT
-#define PAVE_TYPE_USAGE_TRAIT
+#ifndef PAVE_compiler_TypeUsage_Trait_h
+#define PAVE_compiler_TypeUsage_Trait_h
 
 #include <stdbool.h>
 

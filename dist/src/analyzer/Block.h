@@ -1,5 +1,5 @@
-#ifndef PAVE_BLOCK
-#define PAVE_BLOCK
+#ifndef PAVE_analyzer_Block_h
+#define PAVE_analyzer_Block_h
 
 #include <stdbool.h>
 

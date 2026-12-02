@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_TYPE_ID
-#define PAVE_SLICE_TYPE_ID
+#ifndef PAVE_slice_TypeId_h
+#define PAVE_slice_TypeId_h
 
 #include <std/TypeId.h>
 #include <std/Iter_ref_TypeId.h>

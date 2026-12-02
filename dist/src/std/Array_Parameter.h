@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_PARAMETER
-#define PAVE_ARRAY_PARAMETER
+#ifndef PAVE_std_Array_Parameter_h
+#define PAVE_std_Array_Parameter_h
 
 #include <stdint.h>
 #include <stdbool.h>

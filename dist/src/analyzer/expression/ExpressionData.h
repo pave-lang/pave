@@ -1,5 +1,5 @@
-#ifndef PAVE_EXPRESSION_DATA
-#define PAVE_EXPRESSION_DATA
+#ifndef PAVE_analyzer_expression_ExpressionData_h
+#define PAVE_analyzer_expression_ExpressionData_h
 
 #include <std/str.h>
 #include <analyzer/expression/CppExpression.h>

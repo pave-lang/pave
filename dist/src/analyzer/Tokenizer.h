@@ -1,5 +1,5 @@
-#ifndef PAVE_TOKENIZER
-#define PAVE_TOKENIZER
+#ifndef PAVE_analyzer_Tokenizer_h
+#define PAVE_analyzer_Tokenizer_h
 
 #include <stdint.h>
 #include <stdbool.h>

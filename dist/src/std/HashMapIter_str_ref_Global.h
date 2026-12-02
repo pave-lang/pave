@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_REF_GLOBAL
-#define PAVE_HASH_MAP_ITER_STR_REF_GLOBAL
+#ifndef PAVE_std_HashMapIter_str_ref_Global_h
+#define PAVE_std_HashMapIter_str_ref_Global_h
 
 #include <stdbool.h>
 

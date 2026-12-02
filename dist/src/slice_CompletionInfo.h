@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_COMPLETION_INFO
-#define PAVE_SLICE_COMPLETION_INFO
+#ifndef PAVE_slice_CompletionInfo_h
+#define PAVE_slice_CompletionInfo_h
 
 #include <analyzer/CompletionInfo.h>
 #include <std/Iter_ref_CompletionInfo.h>

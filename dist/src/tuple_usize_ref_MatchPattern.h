@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_MATCH_PATTERN
-#define PAVE_TUPLE_USIZE_REF_MATCH_PATTERN
+#ifndef PAVE_tuple_usize_ref_MatchPattern_h
+#define PAVE_tuple_usize_ref_MatchPattern_h
 
 #include <stdint.h>
 

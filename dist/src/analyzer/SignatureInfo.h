@@ -1,5 +1,5 @@
-#ifndef PAVE_SIGNATURE_INFO
-#define PAVE_SIGNATURE_INFO
+#ifndef PAVE_analyzer_SignatureInfo_h
+#define PAVE_analyzer_SignatureInfo_h
 
 #include <analyzer/Position.h>
 #include <std/Array_Position.h>

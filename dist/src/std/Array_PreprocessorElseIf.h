@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_PREPROCESSOR_ELSE_IF
-#define PAVE_ARRAY_PREPROCESSOR_ELSE_IF
+#ifndef PAVE_std_Array_PreprocessorElseIf_h
+#define PAVE_std_Array_PreprocessorElseIf_h
 
 #include <stdint.h>
 #include <stdbool.h>

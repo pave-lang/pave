@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_EXPRESSION
-#define PAVE_SLICE_REF_EXPRESSION
+#ifndef PAVE_slice_ref_Expression_h
+#define PAVE_slice_ref_Expression_h
 
 #include <std/Iter_ref_ref_Expression.h>
 struct Expression;

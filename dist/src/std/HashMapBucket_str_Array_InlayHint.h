@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_ARRAY_INLAY_HINT
-#define PAVE_HASH_MAP_BUCKET_STR_ARRAY_INLAY_HINT
+#ifndef PAVE_std_HashMapBucket_str_Array_InlayHint_h
+#define PAVE_std_HashMapBucket_str_Array_InlayHint_h
 
 #include <std/str.h>
 #include <std/Array_InlayHint.h>

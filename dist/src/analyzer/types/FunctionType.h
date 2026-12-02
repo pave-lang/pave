@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_TYPE
-#define PAVE_FUNCTION_TYPE
+#ifndef PAVE_analyzer_types_FunctionType_h
+#define PAVE_analyzer_types_FunctionType_h
 
 #line 20 "src/analyzer/types/Function.pv"
 enum FunctionType {

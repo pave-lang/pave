@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_STRUCT_FIELD_INFO
-#define PAVE_TUPLE_USIZE_REF_STRUCT_FIELD_INFO
+#ifndef PAVE_tuple_usize_ref_StructFieldInfo_h
+#define PAVE_tuple_usize_ref_StructFieldInfo_h
 
 #include <stdint.h>
 

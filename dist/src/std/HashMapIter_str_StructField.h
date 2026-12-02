@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_STRUCT_FIELD
-#define PAVE_HASH_MAP_ITER_STR_STRUCT_FIELD
+#ifndef PAVE_std_HashMapIter_str_StructField_h
+#define PAVE_std_HashMapIter_str_StructField_h
 
 #include <stdbool.h>
 

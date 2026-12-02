@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_DIAGNOSTIC
-#define PAVE_TUPLE_USIZE_REF_DIAGNOSTIC
+#ifndef PAVE_tuple_usize_ref_Diagnostic_h
+#define PAVE_tuple_usize_ref_Diagnostic_h
 
 #include <stdint.h>
 

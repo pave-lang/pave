@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_STR
-#define PAVE_SLICE_STR
+#ifndef PAVE_slice_str_h
+#define PAVE_slice_str_h
 
 #include <std/str.h>
 #include <std/Iter_ref_str.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_VARIANT_KIND
-#define PAVE_ENUM_VARIANT_KIND
+#ifndef PAVE_std_EnumVariantKind_h
+#define PAVE_std_EnumVariantKind_h
 
 #line 1 "src/std/Enum.pv"
 enum EnumVariantKind {

@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_USIZE_TYPE_USAGE_ENUM
-#define PAVE_TRAIT_MAP_USIZE_TYPE_USAGE_ENUM
+#ifndef PAVE_std_trait_Map_usize_TypeUsage_Enum_h
+#define PAVE_std_trait_Map_usize_TypeUsage_Enum_h
 
 #include <stdint.h>
 #include <stdbool.h>

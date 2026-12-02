@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_SET_ITER_STR
-#define PAVE_HASH_SET_ITER_STR
+#ifndef PAVE_std_HashSetIter_str_h
+#define PAVE_std_HashSetIter_str_h
 
 #include <stdbool.h>
 

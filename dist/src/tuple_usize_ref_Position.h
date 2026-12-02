@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_POSITION
-#define PAVE_TUPLE_USIZE_REF_POSITION
+#ifndef PAVE_tuple_usize_ref_Position_h
+#define PAVE_tuple_usize_ref_Position_h
 
 #include <stdint.h>
 

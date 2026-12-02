@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_ENUM_VARIANT_INFO
-#define PAVE_ITER_ENUMERATE_REF_ENUM_VARIANT_INFO
+#ifndef PAVE_std_IterEnumerate_ref_EnumVariantInfo_h
+#define PAVE_std_IterEnumerate_ref_EnumVariantInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

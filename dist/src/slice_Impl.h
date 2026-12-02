@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_IMPL
-#define PAVE_SLICE_IMPL
+#ifndef PAVE_slice_Impl_h
+#define PAVE_slice_Impl_h
 
 #include <analyzer/Impl.h>
 #include <std/Iter_ref_Impl.h>

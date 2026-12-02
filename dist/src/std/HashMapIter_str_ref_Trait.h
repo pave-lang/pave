@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_REF_TRAIT
-#define PAVE_HASH_MAP_ITER_STR_REF_TRAIT
+#ifndef PAVE_std_HashMapIter_str_ref_Trait_h
+#define PAVE_std_HashMapIter_str_ref_Trait_h
 
 #include <stdbool.h>
 

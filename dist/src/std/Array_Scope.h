@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_SCOPE
-#define PAVE_ARRAY_SCOPE
+#ifndef PAVE_std_Array_Scope_h
+#define PAVE_std_Array_Scope_h
 
 #include <stdint.h>
 #include <stdbool.h>

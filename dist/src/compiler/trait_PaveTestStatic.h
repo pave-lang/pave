@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_PAVE_TEST_STATIC
-#define PAVE_TRAIT_PAVE_TEST_STATIC
+#ifndef PAVE_compiler_trait_PaveTestStatic_h
+#define PAVE_compiler_trait_PaveTestStatic_h
 
 #include <stdint.h>
 

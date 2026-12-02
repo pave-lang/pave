@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_MATCH_CASE
-#define PAVE_ARRAY_MATCH_CASE
+#ifndef PAVE_std_Array_MatchCase_h
+#define PAVE_std_Array_MatchCase_h
 
 #include <stdint.h>
 #include <stdbool.h>

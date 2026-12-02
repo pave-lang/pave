@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_DESTRUCTURE_BINDING
-#define PAVE_TUPLE_USIZE_REF_DESTRUCTURE_BINDING
+#ifndef PAVE_tuple_usize_ref_DestructureBinding_h
+#define PAVE_tuple_usize_ref_DestructureBinding_h
 
 #include <stdint.h>
 

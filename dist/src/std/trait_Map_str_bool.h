@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_BOOL
-#define PAVE_TRAIT_MAP_STR_BOOL
+#ifndef PAVE_std_trait_Map_str_bool_h
+#define PAVE_std_trait_Map_str_bool_h
 
 #include <stdbool.h>
 

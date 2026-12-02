@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_USAGE_CONTEXT
-#define PAVE_SLICE_REF_USAGE_CONTEXT
+#ifndef PAVE_slice_ref_UsageContext_h
+#define PAVE_slice_ref_UsageContext_h
 
 #include <std/Iter_ref_ref_UsageContext.h>
 struct UsageContext;

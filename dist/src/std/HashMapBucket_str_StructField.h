@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_STRUCT_FIELD
-#define PAVE_HASH_MAP_BUCKET_STR_STRUCT_FIELD
+#ifndef PAVE_std_HashMapBucket_str_StructField_h
+#define PAVE_std_HashMapBucket_str_StructField_h
 
 #include <std/str.h>
 #include <analyzer/types/StructField.h>

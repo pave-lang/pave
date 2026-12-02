@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_STATEMENT
-#define PAVE_SLICE_STATEMENT
+#ifndef PAVE_slice_Statement_h
+#define PAVE_slice_Statement_h
 
 #include <analyzer/statement/Statement.h>
 #include <std/Iter_ref_Statement.h>

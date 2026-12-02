@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_FUNCTION_TEMP
-#define PAVE_ARRAY_FUNCTION_TEMP
+#ifndef PAVE_std_Array_FunctionTemp_h
+#define PAVE_std_Array_FunctionTemp_h
 
 #include <stdint.h>
 #include <stdbool.h>

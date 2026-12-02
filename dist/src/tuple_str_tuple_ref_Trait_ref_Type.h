@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_TUPLE_REF_TRAIT_REF_TYPE
-#define PAVE_TUPLE_STR_TUPLE_REF_TRAIT_REF_TYPE
+#ifndef PAVE_tuple_str_tuple_ref_Trait_ref_Type_h
+#define PAVE_tuple_str_tuple_ref_Trait_ref_Type_h
 
 #include <std/str.h>
 #include <tuple_ref_Trait_ref_Type.h>

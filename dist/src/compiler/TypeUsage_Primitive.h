@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_USAGE_PRIMITIVE
-#define PAVE_TYPE_USAGE_PRIMITIVE
+#ifndef PAVE_compiler_TypeUsage_Primitive_h
+#define PAVE_compiler_TypeUsage_Primitive_h
 
 #include <stdbool.h>
 

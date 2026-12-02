@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_GENERIC
-#define PAVE_TUPLE_USIZE_REF_GENERIC
+#ifndef PAVE_tuple_usize_ref_Generic_h
+#define PAVE_tuple_usize_ref_Generic_h
 
 #include <stdint.h>
 

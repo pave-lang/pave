@@ -1,5 +1,5 @@
-#ifndef PAVE_MATCH_PATTERN
-#define PAVE_MATCH_PATTERN
+#ifndef PAVE_analyzer_statement_MatchPattern_h
+#define PAVE_analyzer_statement_MatchPattern_h
 
 #include <stdbool.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_FUNCTION_SCOPE
-#define PAVE_ITER_REF_FUNCTION_SCOPE
+#ifndef PAVE_std_Iter_ref_FunctionScope_h
+#define PAVE_std_Iter_ref_FunctionScope_h
 
 #include <stdint.h>
 #include <stdbool.h>

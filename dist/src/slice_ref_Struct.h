@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_STRUCT
-#define PAVE_SLICE_REF_STRUCT
+#ifndef PAVE_slice_ref_Struct_h
+#define PAVE_slice_ref_Struct_h
 
 #include <std/Iter_ref_ref_Struct.h>
 struct Struct;

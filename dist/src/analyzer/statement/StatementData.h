@@ -1,5 +1,5 @@
-#ifndef PAVE_STATEMENT_DATA
-#define PAVE_STATEMENT_DATA
+#ifndef PAVE_analyzer_statement_StatementData_h
+#define PAVE_analyzer_statement_StatementData_h
 
 #include <analyzer/statement/DeferStatement.h>
 struct Block;

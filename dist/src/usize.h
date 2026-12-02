@@ -1,5 +1,5 @@
-#ifndef PAVE_USIZE
-#define PAVE_USIZE
+#ifndef PAVE_usize_h
+#define PAVE_usize_h
 
 #include <stdint.h>
 #include <stdbool.h>

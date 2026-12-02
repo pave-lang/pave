@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_TYPE_IMPL
-#define PAVE_ITER_REF_TYPE_IMPL
+#ifndef PAVE_std_Iter_ref_TypeImpl_h
+#define PAVE_std_Iter_ref_TypeImpl_h
 
 #include <stdint.h>
 #include <stdbool.h>

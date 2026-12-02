@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_ARRAY_DIAGNOSTIC
-#define PAVE_TRAIT_MAP_STR_ARRAY_DIAGNOSTIC
+#ifndef PAVE_std_trait_Map_str_Array_Diagnostic_h
+#define PAVE_std_trait_Map_str_Array_Diagnostic_h
 
 #include <stdbool.h>
 

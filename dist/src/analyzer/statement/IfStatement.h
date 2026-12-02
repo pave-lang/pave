@@ -1,5 +1,5 @@
-#ifndef PAVE_IF_STATEMENT
-#define PAVE_IF_STATEMENT
+#ifndef PAVE_analyzer_statement_IfStatement_h
+#define PAVE_analyzer_statement_IfStatement_h
 
 #include <stdbool.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_I32_I32
-#define PAVE_TUPLE_I32_I32
+#ifndef PAVE_tuple_i32_i32_h
+#define PAVE_tuple_i32_i32_h
 
 #include <stdint.h>
 

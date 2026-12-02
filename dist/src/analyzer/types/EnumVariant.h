@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_VARIANT
-#define PAVE_ENUM_VARIANT
+#ifndef PAVE_analyzer_types_EnumVariant_h
+#define PAVE_analyzer_types_EnumVariant_h
 
 #include <std/Array_Type.h>
 #include <std/Array_str.h>

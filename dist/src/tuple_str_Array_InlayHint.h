@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ARRAY_INLAY_HINT
-#define PAVE_TUPLE_STR_ARRAY_INLAY_HINT
+#ifndef PAVE_tuple_str_Array_InlayHint_h
+#define PAVE_tuple_str_Array_InlayHint_h
 
 #include <std/str.h>
 #include <std/Array_InlayHint.h>

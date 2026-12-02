@@ -1,5 +1,5 @@
-#ifndef PAVE_RANGE_PTRC_CHAR
-#define PAVE_RANGE_PTRC_CHAR
+#ifndef PAVE_std_Range_ptrc_char_h
+#define PAVE_std_Range_ptrc_char_h
 
 #line 1 "src/std/Range.pv"
 #ifndef PAVE_RANGE__TYPE

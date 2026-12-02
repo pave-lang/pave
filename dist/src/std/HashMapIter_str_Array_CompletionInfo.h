@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_ARRAY_COMPLETION_INFO
-#define PAVE_HASH_MAP_ITER_STR_ARRAY_COMPLETION_INFO
+#ifndef PAVE_std_HashMapIter_str_Array_CompletionInfo_h
+#define PAVE_std_HashMapIter_str_Array_CompletionInfo_h
 
 #include <stdbool.h>
 

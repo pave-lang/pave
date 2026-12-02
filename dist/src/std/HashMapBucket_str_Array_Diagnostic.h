@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_ARRAY_DIAGNOSTIC
-#define PAVE_HASH_MAP_BUCKET_STR_ARRAY_DIAGNOSTIC
+#ifndef PAVE_std_HashMapBucket_str_Array_Diagnostic_h
+#define PAVE_std_HashMapBucket_str_Array_Diagnostic_h
 
 #include <std/str.h>
 #include <std/Array_Diagnostic.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_MATCH_PATTERN
-#define PAVE_ITER_ENUMERATE_REF_MATCH_PATTERN
+#ifndef PAVE_std_IterEnumerate_ref_MatchPattern_h
+#define PAVE_std_IterEnumerate_ref_MatchPattern_h
 
 #include <stdint.h>
 #include <stdbool.h>

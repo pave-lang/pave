@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_REF_NAMESPACE
-#define PAVE_HASH_MAP_ITER_STR_REF_NAMESPACE
+#ifndef PAVE_std_HashMapIter_str_ref_Namespace_h
+#define PAVE_std_HashMapIter_str_ref_Namespace_h
 
 #include <stdbool.h>
 

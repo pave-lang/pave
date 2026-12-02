@@ -1,5 +1,5 @@
-#ifndef PAVE_DEFER_STATEMENT
-#define PAVE_DEFER_STATEMENT
+#ifndef PAVE_analyzer_statement_DeferStatement_h
+#define PAVE_analyzer_statement_DeferStatement_h
 
 struct Expression;
 struct Block;

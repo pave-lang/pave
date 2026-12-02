@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_U32_TYPE
-#define PAVE_TUPLE_U32_TYPE
+#ifndef PAVE_tuple_u32_Type_h
+#define PAVE_tuple_u32_Type_h
 
 #include <stdint.h>
 

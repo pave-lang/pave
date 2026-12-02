@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_IMPL_NODE
-#define PAVE_SLICE_IMPL_NODE
+#ifndef PAVE_slice_ImplNode_h
+#define PAVE_slice_ImplNode_h
 
 #include <analyzer/ImplNode.h>
 #include <std/Iter_ref_ImplNode.h>

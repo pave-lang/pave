@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_HOLDER
-#define PAVE_PAVE_LOWER_HOLDER
+#ifndef PAVE_compiler_PaveLowerHolder_h
+#define PAVE_compiler_PaveLowerHolder_h
 
 #include <compiler/PaveLowerShape.h>
 

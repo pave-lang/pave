@@ -1,5 +1,5 @@
-#ifndef PAVE_STRUCT_TRAIT_INFO
-#define PAVE_STRUCT_TRAIT_INFO
+#ifndef PAVE_std_StructTraitInfo_h
+#define PAVE_std_StructTraitInfo_h
 
 #include <std/TypeId.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_SYMBOL_INFO
-#define PAVE_TUPLE_USIZE_REF_SYMBOL_INFO
+#ifndef PAVE_tuple_usize_ref_SymbolInfo_h
+#define PAVE_tuple_usize_ref_SymbolInfo_h
 
 #include <stdint.h>
 

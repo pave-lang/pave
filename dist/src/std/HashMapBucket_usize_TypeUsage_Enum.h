@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_USIZE_TYPE_USAGE_ENUM
-#define PAVE_HASH_MAP_BUCKET_USIZE_TYPE_USAGE_ENUM
+#ifndef PAVE_std_HashMapBucket_usize_TypeUsage_Enum_h
+#define PAVE_std_HashMapBucket_usize_TypeUsage_Enum_h
 
 #include <stdint.h>
 

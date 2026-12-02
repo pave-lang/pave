@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_TOKEN
-#define PAVE_SLICE_TOKEN
+#ifndef PAVE_slice_Token_h
+#define PAVE_slice_Token_h
 
 #include <analyzer/Token.h>
 #include <std/Iter_ref_Token.h>

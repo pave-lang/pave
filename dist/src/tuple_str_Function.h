@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_FUNCTION
-#define PAVE_TUPLE_STR_FUNCTION
+#ifndef PAVE_tuple_str_Function_h
+#define PAVE_tuple_str_Function_h
 
 #include <std/str.h>
 #include <analyzer/types/Function.h>

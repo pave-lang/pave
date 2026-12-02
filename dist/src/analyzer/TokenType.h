@@ -1,5 +1,5 @@
-#ifndef PAVE_TOKEN_TYPE
-#define PAVE_TOKEN_TYPE
+#ifndef PAVE_analyzer_TokenType_h
+#define PAVE_analyzer_TokenType_h
 
 #line 5 "src/analyzer/Token.pv"
 enum TokenType {

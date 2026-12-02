@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_USIZE
-#define PAVE_HASH_MAP_ITER_STR_USIZE
+#ifndef PAVE_std_HashMapIter_str_usize_h
+#define PAVE_std_HashMapIter_str_usize_h
 
 #include <stdbool.h>
 

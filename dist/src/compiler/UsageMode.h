@@ -1,5 +1,5 @@
-#ifndef PAVE_USAGE_MODE
-#define PAVE_USAGE_MODE
+#ifndef PAVE_compiler_UsageMode_h
+#define PAVE_compiler_UsageMode_h
 
 #line 35 "src/compiler/Usages.pv"
 enum UsageMode {

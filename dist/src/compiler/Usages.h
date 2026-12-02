@@ -1,5 +1,5 @@
-#ifndef PAVE_USAGES
-#define PAVE_USAGES
+#ifndef PAVE_compiler_Usages_h
+#define PAVE_compiler_Usages_h
 
 #include <stdint.h>
 #include <stdbool.h>

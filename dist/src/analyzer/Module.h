@@ -1,5 +1,5 @@
-#ifndef PAVE_MODULE
-#define PAVE_MODULE
+#ifndef PAVE_analyzer_Module_h
+#define PAVE_analyzer_Module_h
 
 #include <stdbool.h>
 #include <stdint.h>

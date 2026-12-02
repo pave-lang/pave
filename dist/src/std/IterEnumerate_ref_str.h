@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_STR
-#define PAVE_ITER_ENUMERATE_REF_STR
+#ifndef PAVE_std_IterEnumerate_ref_str_h
+#define PAVE_std_IterEnumerate_ref_str_h
 
 #include <stdint.h>
 #include <stdbool.h>

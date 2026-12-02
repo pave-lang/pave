@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_FN
-#define PAVE_TRAIT_FN
+#ifndef PAVE_std_trait_Fn_h
+#define PAVE_std_trait_Fn_h
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_GENERIC
-#define PAVE_SLICE_GENERIC
+#ifndef PAVE_slice_Generic_h
+#define PAVE_slice_Generic_h
 
 #include <analyzer/types/Generic.h>
 #include <std/Iter_ref_Generic.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_INDIRECT
-#define PAVE_INDIRECT
+#ifndef PAVE_analyzer_types_Indirect_h
+#define PAVE_analyzer_types_Indirect_h
 
 #include <analyzer/types/IndirectType.h>
 #include <analyzer/types/Type.h>

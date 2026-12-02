@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ARRAY_DIAGNOSTIC
-#define PAVE_TUPLE_STR_ARRAY_DIAGNOSTIC
+#ifndef PAVE_tuple_str_Array_Diagnostic_h
+#define PAVE_tuple_str_Array_Diagnostic_h
 
 #include <std/str.h>
 #include <std/Array_Diagnostic.h>

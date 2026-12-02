@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_DESTRUCTURE_BINDING
-#define PAVE_SLICE_DESTRUCTURE_BINDING
+#ifndef PAVE_slice_DestructureBinding_h
+#define PAVE_slice_DestructureBinding_h
 
 #include <analyzer/statement/DestructureBinding.h>
 #include <std/Iter_ref_DestructureBinding.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_STRUCT_FIELD
-#define PAVE_TUPLE_STR_STRUCT_FIELD
+#ifndef PAVE_tuple_str_StructField_h
+#define PAVE_tuple_str_StructField_h
 
 #include <std/str.h>
 #include <analyzer/types/StructField.h>

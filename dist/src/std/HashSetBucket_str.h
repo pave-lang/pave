@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_SET_BUCKET_STR
-#define PAVE_HASH_SET_BUCKET_STR
+#ifndef PAVE_std_HashSetBucket_str_h
+#define PAVE_std_HashSetBucket_str_h
 
 #include <std/str.h>
 

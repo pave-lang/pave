@@ -1,5 +1,5 @@
-#ifndef PAVE_NAMESPACE_CPP
-#define PAVE_NAMESPACE_CPP
+#ifndef PAVE_analyzer_c_NamespaceCpp_h
+#define PAVE_analyzer_c_NamespaceCpp_h
 
 #include <std/str.h>
 #include <analyzer/c/ParentCpp.h>

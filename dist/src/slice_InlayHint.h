@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_INLAY_HINT
-#define PAVE_SLICE_INLAY_HINT
+#ifndef PAVE_slice_InlayHint_h
+#define PAVE_slice_InlayHint_h
 
 #include <analyzer/InlayHint.h>
 #include <std/Iter_ref_InlayHint.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_DIAGNOSTIC
-#define PAVE_SLICE_DIAGNOSTIC
+#ifndef PAVE_slice_Diagnostic_h
+#define PAVE_slice_Diagnostic_h
 
 #include <analyzer/Diagnostic.h>
 #include <std/Iter_ref_Diagnostic.h>

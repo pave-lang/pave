@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_TEMP
-#define PAVE_FUNCTION_TEMP
+#ifndef PAVE_compiler_FunctionTemp_h
+#define PAVE_compiler_FunctionTemp_h
 
 #include <std/str.h>
 struct Type;

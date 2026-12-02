@@ -1,5 +1,5 @@
-#ifndef PAVE_RANGE_I32
-#define PAVE_RANGE_I32
+#ifndef PAVE_std_Range_i32_h
+#define PAVE_std_Range_i32_h
 
 #include <stdint.h>
 

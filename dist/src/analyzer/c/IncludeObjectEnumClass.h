@@ -1,5 +1,5 @@
-#ifndef PAVE_INCLUDE_OBJECT_ENUM_CLASS
-#define PAVE_INCLUDE_OBJECT_ENUM_CLASS
+#ifndef PAVE_analyzer_c_IncludeObjectEnumClass_h
+#define PAVE_analyzer_c_IncludeObjectEnumClass_h
 
 struct EnumC;
 struct ClassCpp;

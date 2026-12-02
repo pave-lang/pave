@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_MEMBER_COMPLETION_INFO
-#define PAVE_ITER_REF_MEMBER_COMPLETION_INFO
+#ifndef PAVE_std_Iter_ref_MemberCompletionInfo_h
+#define PAVE_std_Iter_ref_MemberCompletionInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

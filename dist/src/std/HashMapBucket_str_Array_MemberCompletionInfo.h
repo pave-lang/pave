@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_ARRAY_MEMBER_COMPLETION_INFO
-#define PAVE_HASH_MAP_BUCKET_STR_ARRAY_MEMBER_COMPLETION_INFO
+#ifndef PAVE_std_HashMapBucket_str_Array_MemberCompletionInfo_h
+#define PAVE_std_HashMapBucket_str_Array_MemberCompletionInfo_h
 
 #include <std/str.h>
 #include <std/Array_MemberCompletionInfo.h>

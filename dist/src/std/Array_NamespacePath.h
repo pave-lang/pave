@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_NAMESPACE_PATH
-#define PAVE_ARRAY_NAMESPACE_PATH
+#ifndef PAVE_std_Array_NamespacePath_h
+#define PAVE_std_Array_NamespacePath_h
 
 #include <stdint.h>
 #include <stdbool.h>

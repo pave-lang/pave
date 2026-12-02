@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_REF_TOKEN
-#define PAVE_TUPLE_STR_REF_TOKEN
+#ifndef PAVE_tuple_str_ref_Token_h
+#define PAVE_tuple_str_ref_Token_h
 
 #include <std/str.h>
 struct Token;

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_MATCH_CASE
-#define PAVE_ITER_ENUMERATE_REF_MATCH_CASE
+#ifndef PAVE_std_IterEnumerate_ref_MatchCase_h
+#define PAVE_std_IterEnumerate_ref_MatchCase_h
 
 #include <stdint.h>
 #include <stdbool.h>

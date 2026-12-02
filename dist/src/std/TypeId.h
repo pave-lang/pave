@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_ID
-#define PAVE_TYPE_ID
+#ifndef PAVE_std_TypeId_h
+#define PAVE_std_TypeId_h
 
 #include <stdint.h>
 

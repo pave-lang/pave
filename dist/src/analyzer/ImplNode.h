@@ -1,5 +1,5 @@
-#ifndef PAVE_IMPL_NODE
-#define PAVE_IMPL_NODE
+#ifndef PAVE_analyzer_ImplNode_h
+#define PAVE_analyzer_ImplNode_h
 
 #include <std/str.h>
 #line 55 "src/analyzer/Impl.pv"

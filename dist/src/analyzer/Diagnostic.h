@@ -1,5 +1,5 @@
-#ifndef PAVE_DIAGNOSTIC
-#define PAVE_DIAGNOSTIC
+#ifndef PAVE_analyzer_Diagnostic_h
+#define PAVE_analyzer_Diagnostic_h
 
 #include <std/str.h>
 #include <analyzer/Range.h>

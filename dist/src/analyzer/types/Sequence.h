@@ -1,5 +1,5 @@
-#ifndef PAVE_SEQUENCE
-#define PAVE_SEQUENCE
+#ifndef PAVE_analyzer_types_Sequence_h
+#define PAVE_analyzer_types_Sequence_h
 
 #include <stdbool.h>
 

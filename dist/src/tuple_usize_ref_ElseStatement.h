@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_ELSE_STATEMENT
-#define PAVE_TUPLE_USIZE_REF_ELSE_STATEMENT
+#ifndef PAVE_tuple_usize_ref_ElseStatement_h
+#define PAVE_tuple_usize_ref_ElseStatement_h
 
 #include <stdint.h>
 

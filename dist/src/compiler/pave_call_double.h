@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CALL_DOUBLE
-#define PAVE_PAVE_CALL_DOUBLE
+#ifndef PAVE_compiler_pave_call_double_h
+#define PAVE_compiler_pave_call_double_h
 
 #include <stdint.h>
 

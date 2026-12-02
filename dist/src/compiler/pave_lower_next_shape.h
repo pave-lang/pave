@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_NEXT_SHAPE
-#define PAVE_PAVE_LOWER_NEXT_SHAPE
+#ifndef PAVE_compiler_pave_lower_next_shape_h
+#define PAVE_compiler_pave_lower_next_shape_h
 
 #include <stdint.h>
 #include <stdbool.h>

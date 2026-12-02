@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ARRAY_COMPLETION_INFO
-#define PAVE_TUPLE_STR_ARRAY_COMPLETION_INFO
+#ifndef PAVE_tuple_str_Array_CompletionInfo_h
+#define PAVE_tuple_str_Array_CompletionInfo_h
 
 #include <std/str.h>
 #include <std/Array_CompletionInfo.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_DESTRUCTURE_BINDING
-#define PAVE_ARRAY_DESTRUCTURE_BINDING
+#ifndef PAVE_std_Array_DestructureBinding_h
+#define PAVE_std_Array_DestructureBinding_h
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_ARRAY_REF_STRUCT
-#define PAVE_TRAIT_MAP_STR_ARRAY_REF_STRUCT
+#ifndef PAVE_std_trait_Map_str_Array_ref_Struct_h
+#define PAVE_std_trait_Map_str_Array_ref_Struct_h
 
 #include <stdbool.h>
 

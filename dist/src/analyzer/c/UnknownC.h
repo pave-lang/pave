@@ -1,5 +1,5 @@
-#ifndef PAVE_UNKNOWN_C
-#define PAVE_UNKNOWN_C
+#ifndef PAVE_analyzer_c_UnknownC_h
+#define PAVE_analyzer_c_UnknownC_h
 
 #include <std/str.h>
 #include <std/Array_Type.h>

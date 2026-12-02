@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ITER_U64
-#define PAVE_TRAIT_ITER_U64
+#ifndef PAVE_std_trait_Iter_u64_h
+#define PAVE_std_trait_Iter_u64_h
 
 #include <stdbool.h>
 #include <stdint.h>

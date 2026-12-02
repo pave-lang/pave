@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_INLAY_HINT
-#define PAVE_ARRAY_INLAY_HINT
+#ifndef PAVE_std_Array_InlayHint_h
+#define PAVE_std_Array_InlayHint_h
 
 #include <stdint.h>
 #include <stdbool.h>

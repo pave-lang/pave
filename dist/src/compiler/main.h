@@ -1,5 +1,5 @@
-#ifndef PAVE_MAIN
-#define PAVE_MAIN
+#ifndef PAVE_compiler_main_h
+#define PAVE_compiler_main_h
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_PREPROCESSOR_ELSE_IF
-#define PAVE_SLICE_PREPROCESSOR_ELSE_IF
+#ifndef PAVE_slice_PreprocessorElseIf_h
+#define PAVE_slice_PreprocessorElseIf_h
 
 #include <analyzer/statement/PreprocessorElseIf.h>
 #include <std/Iter_ref_PreprocessorElseIf.h>

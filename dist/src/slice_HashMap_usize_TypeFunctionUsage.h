@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_HASH_MAP_USIZE_TYPE_FUNCTION_USAGE
-#define PAVE_SLICE_HASH_MAP_USIZE_TYPE_FUNCTION_USAGE
+#ifndef PAVE_slice_HashMap_usize_TypeFunctionUsage_h
+#define PAVE_slice_HashMap_usize_TypeFunctionUsage_h
 
 #include <std/HashMap_usize_TypeFunctionUsage.h>
 #include <std/Iter_ref_HashMap_usize_TypeFunctionUsage.h>

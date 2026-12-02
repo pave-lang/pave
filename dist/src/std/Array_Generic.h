@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_GENERIC
-#define PAVE_ARRAY_GENERIC
+#ifndef PAVE_std_Array_Generic_h
+#define PAVE_std_Array_Generic_h
 
 #include <stdint.h>
 #include <stdbool.h>

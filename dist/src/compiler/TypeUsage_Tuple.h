@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_USAGE_TUPLE
-#define PAVE_TYPE_USAGE_TUPLE
+#ifndef PAVE_compiler_TypeUsage_Tuple_h
+#define PAVE_compiler_TypeUsage_Tuple_h
 
 #include <stdbool.h>
 

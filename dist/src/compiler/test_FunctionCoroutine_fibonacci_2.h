@@ -1,5 +1,5 @@
-#ifndef PAVE_TEST_FUNCTION_COROUTINE_FIBONACCI_2
-#define PAVE_TEST_FUNCTION_COROUTINE_FIBONACCI_2
+#ifndef PAVE_compiler_test_FunctionCoroutine_fibonacci_2_h
+#define PAVE_compiler_test_FunctionCoroutine_fibonacci_2_h
 
 #include <stdint.h>
 

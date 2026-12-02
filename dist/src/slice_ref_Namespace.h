@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_NAMESPACE
-#define PAVE_SLICE_REF_NAMESPACE
+#ifndef PAVE_slice_ref_Namespace_h
+#define PAVE_slice_ref_Namespace_h
 
 #include <std/Iter_ref_ref_Namespace.h>
 struct Namespace;

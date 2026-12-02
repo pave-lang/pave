@@ -1,5 +1,5 @@
-#ifndef PAVE_INCLUDE_CONTEXT
-#define PAVE_INCLUDE_CONTEXT
+#ifndef PAVE_analyzer_c_IncludeContext_h
+#define PAVE_analyzer_c_IncludeContext_h
 
 #include <stdbool.h>
 #include <stdint.h>

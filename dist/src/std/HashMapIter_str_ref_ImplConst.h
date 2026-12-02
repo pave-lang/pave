@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_ITER_STR_REF_IMPL_CONST
-#define PAVE_HASH_MAP_ITER_STR_REF_IMPL_CONST
+#ifndef PAVE_std_HashMapIter_str_ref_ImplConst_h
+#define PAVE_std_HashMapIter_str_ref_ImplConst_h
 
 #include <stdbool.h>
 

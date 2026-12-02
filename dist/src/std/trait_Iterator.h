@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ITERATOR
-#define PAVE_TRAIT_ITERATOR
+#ifndef PAVE_std_trait_Iterator_h
+#define PAVE_std_trait_Iterator_h
 
 #include <stdbool.h>
 

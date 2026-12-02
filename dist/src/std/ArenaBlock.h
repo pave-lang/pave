@@ -1,5 +1,5 @@
-#ifndef PAVE_ARENA_BLOCK
-#define PAVE_ARENA_BLOCK
+#ifndef PAVE_std_ArenaBlock_h
+#define PAVE_std_ArenaBlock_h
 
 #include <stdint.h>
 #include <stdbool.h>

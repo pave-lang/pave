@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_FUNCTION_TEMP
-#define PAVE_TUPLE_USIZE_REF_FUNCTION_TEMP
+#ifndef PAVE_tuple_usize_ref_FunctionTemp_h
+#define PAVE_tuple_usize_ref_FunctionTemp_h
 
 #include <stdint.h>
 

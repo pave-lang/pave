@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_ENUM
-#define PAVE_ARRAY_REF_ENUM
+#ifndef PAVE_std_Array_ref_Enum_h
+#define PAVE_std_Array_ref_Enum_h
 
 #include <stdint.h>
 #include <stdbool.h>

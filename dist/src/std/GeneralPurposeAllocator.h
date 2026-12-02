@@ -1,5 +1,5 @@
-#ifndef PAVE_GENERAL_PURPOSE_ALLOCATOR
-#define PAVE_GENERAL_PURPOSE_ALLOCATOR
+#ifndef PAVE_std_GeneralPurposeAllocator_h
+#define PAVE_std_GeneralPurposeAllocator_h
 
 #include <stdint.h>
 #include <stdbool.h>

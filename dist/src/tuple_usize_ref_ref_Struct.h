@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_REF_STRUCT
-#define PAVE_TUPLE_USIZE_REF_REF_STRUCT
+#ifndef PAVE_tuple_usize_ref_ref_Struct_h
+#define PAVE_tuple_usize_ref_ref_Struct_h
 
 #include <stdint.h>
 

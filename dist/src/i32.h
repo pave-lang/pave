@@ -1,5 +1,5 @@
-#ifndef PAVE_I32
-#define PAVE_I32
+#ifndef PAVE_i32_h
+#define PAVE_i32_h
 
 #include <stdint.h>
 #include <stdbool.h>

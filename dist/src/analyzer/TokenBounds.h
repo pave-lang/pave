@@ -1,5 +1,5 @@
-#ifndef PAVE_TOKEN_BOUNDS
-#define PAVE_TOKEN_BOUNDS
+#ifndef PAVE_analyzer_TokenBounds_h
+#define PAVE_analyzer_TokenBounds_h
 
 struct Token;
 

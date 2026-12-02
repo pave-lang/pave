@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_REF_PRIMITIVE
-#define PAVE_TRAIT_MAP_STR_REF_PRIMITIVE
+#ifndef PAVE_std_trait_Map_str_ref_Primitive_h
+#define PAVE_std_trait_Map_str_ref_Primitive_h
 
 #include <stdbool.h>
 

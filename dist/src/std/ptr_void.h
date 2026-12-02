@@ -1,5 +1,5 @@
-#ifndef PAVE_PTR_VOID
-#define PAVE_PTR_VOID
+#ifndef PAVE_std_ptr_void_h
+#define PAVE_std_ptr_void_h
 
 #include <std/trait_Hash.h>
 #include <std/Hash.h>

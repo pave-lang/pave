@@ -1,5 +1,5 @@
-#ifndef PAVE_GENERIC
-#define PAVE_GENERIC
+#ifndef PAVE_analyzer_types_Generic_h
+#define PAVE_analyzer_types_Generic_h
 
 #include <stdbool.h>
 

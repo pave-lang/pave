@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_MEMBER_COMPLETION_INFO
-#define PAVE_TUPLE_USIZE_REF_MEMBER_COMPLETION_INFO
+#ifndef PAVE_tuple_usize_ref_MemberCompletionInfo_h
+#define PAVE_tuple_usize_ref_MemberCompletionInfo_h
 
 #include <stdint.h>
 

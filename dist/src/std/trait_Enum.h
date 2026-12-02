@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ENUM
-#define PAVE_TRAIT_ENUM
+#ifndef PAVE_std_trait_Enum_h
+#define PAVE_std_trait_Enum_h
 
 #include <stdint.h>
 #include <stdbool.h>

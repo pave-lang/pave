@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_STRUCT_CFIELD
-#define PAVE_TRAIT_MAP_STR_STRUCT_CFIELD
+#ifndef PAVE_std_trait_Map_str_StructCField_h
+#define PAVE_std_trait_Map_str_StructCField_h
 
 #include <stdbool.h>
 

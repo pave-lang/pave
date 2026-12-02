@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_NAMESPACE_PATH
-#define PAVE_SLICE_NAMESPACE_PATH
+#ifndef PAVE_slice_NamespacePath_h
+#define PAVE_slice_NamespacePath_h
 
 #include <analyzer/NamespacePath.h>
 #include <std/Iter_ref_NamespacePath.h>

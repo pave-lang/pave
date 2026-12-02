@@ -1,5 +1,5 @@
-#ifndef PAVE_RETURN_STATEMENT
-#define PAVE_RETURN_STATEMENT
+#ifndef PAVE_analyzer_statement_ReturnStatement_h
+#define PAVE_analyzer_statement_ReturnStatement_h
 
 struct Expression;
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_TYPEDEF_C
-#define PAVE_TUPLE_STR_TYPEDEF_C
+#ifndef PAVE_tuple_str_TypedefC_h
+#define PAVE_tuple_str_TypedefC_h
 
 #include <std/str.h>
 #include <analyzer/c/TypedefC.h>

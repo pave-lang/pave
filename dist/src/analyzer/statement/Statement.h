@@ -1,5 +1,5 @@
-#ifndef PAVE_STATEMENT
-#define PAVE_STATEMENT
+#ifndef PAVE_analyzer_statement_Statement_h
+#define PAVE_analyzer_statement_Statement_h
 
 #include <analyzer/statement/StatementData.h>
 struct Token;

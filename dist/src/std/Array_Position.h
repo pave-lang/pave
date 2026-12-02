@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_POSITION
-#define PAVE_ARRAY_POSITION
+#ifndef PAVE_std_Array_Position_h
+#define PAVE_std_Array_Position_h
 
 #include <stdint.h>
 #include <stdbool.h>

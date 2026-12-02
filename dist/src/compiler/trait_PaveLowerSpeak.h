@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_PAVE_LOWER_SPEAK
-#define PAVE_TRAIT_PAVE_LOWER_SPEAK
+#ifndef PAVE_compiler_trait_PaveLowerSpeak_h
+#define PAVE_compiler_trait_PaveLowerSpeak_h
 
 #include <stdint.h>
 

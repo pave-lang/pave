@@ -1,5 +1,5 @@
-#ifndef PAVE_U8
-#define PAVE_U8
+#ifndef PAVE_u8_h
+#define PAVE_u8_h
 
 #include <stdint.h>
 #include <stdbool.h>

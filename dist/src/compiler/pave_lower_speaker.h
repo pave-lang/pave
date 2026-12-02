@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_SPEAKER
-#define PAVE_PAVE_LOWER_SPEAKER
+#ifndef PAVE_compiler_pave_lower_speaker_h
+#define PAVE_compiler_pave_lower_speaker_h
 
 #include <stdint.h>
 

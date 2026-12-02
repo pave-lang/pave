@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_VALUE
-#define PAVE_PAVE_LOWER_VALUE
+#ifndef PAVE_compiler_pave_lower_value_h
+#define PAVE_compiler_pave_lower_value_h
 
 #include <stdint.h>
 

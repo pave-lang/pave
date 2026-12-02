@@ -1,5 +1,5 @@
-#ifndef PAVE_INCLUDE_OBJECT_CONTEXT
-#define PAVE_INCLUDE_OBJECT_CONTEXT
+#ifndef PAVE_analyzer_c_IncludeObjectContext_h
+#define PAVE_analyzer_c_IncludeObjectContext_h
 
 #include <stdbool.h>
 

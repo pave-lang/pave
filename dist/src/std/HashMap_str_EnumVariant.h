@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_STR_ENUM_VARIANT
-#define PAVE_HASH_MAP_STR_ENUM_VARIANT
+#ifndef PAVE_std_HashMap_str_EnumVariant_h
+#define PAVE_std_HashMap_str_EnumVariant_h
 
 #include <stdint.h>
 #include <stdbool.h>

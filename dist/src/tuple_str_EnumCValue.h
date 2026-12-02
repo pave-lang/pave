@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ENUM_CVALUE
-#define PAVE_TUPLE_STR_ENUM_CVALUE
+#ifndef PAVE_tuple_str_EnumCValue_h
+#define PAVE_tuple_str_EnumCValue_h
 
 #include <std/str.h>
 #include <analyzer/c/EnumCValue.h>

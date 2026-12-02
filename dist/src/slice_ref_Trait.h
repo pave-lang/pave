@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_TRAIT
-#define PAVE_SLICE_REF_TRAIT
+#ifndef PAVE_slice_ref_Trait_h
+#define PAVE_slice_ref_Trait_h
 
 #include <std/Iter_ref_ref_Trait.h>
 struct Trait;

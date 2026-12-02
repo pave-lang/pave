@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_INLAY_HINT
-#define PAVE_TUPLE_USIZE_REF_INLAY_HINT
+#ifndef PAVE_tuple_usize_ref_InlayHint_h
+#define PAVE_tuple_usize_ref_InlayHint_h
 
 #include <stdint.h>
 

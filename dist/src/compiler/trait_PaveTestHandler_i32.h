@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_PAVE_TEST_HANDLER_I32
-#define PAVE_TRAIT_PAVE_TEST_HANDLER_I32
+#ifndef PAVE_compiler_trait_PaveTestHandler_i32_h
+#define PAVE_compiler_trait_PaveTestHandler_i32_h
 
 #include <stdint.h>
 

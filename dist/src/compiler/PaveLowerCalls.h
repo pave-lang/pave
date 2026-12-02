@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_CALLS
-#define PAVE_PAVE_LOWER_CALLS
+#ifndef PAVE_compiler_PaveLowerCalls_h
+#define PAVE_compiler_PaveLowerCalls_h
 
 #include <stdint.h>
 

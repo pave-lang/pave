@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_USIZE
-#define PAVE_HASH_MAP_BUCKET_STR_USIZE
+#ifndef PAVE_std_HashMapBucket_str_usize_h
+#define PAVE_std_HashMapBucket_str_usize_h
 
 #include <stdint.h>
 

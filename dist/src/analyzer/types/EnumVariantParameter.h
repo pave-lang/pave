@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_VARIANT_PARAMETER
-#define PAVE_ENUM_VARIANT_PARAMETER
+#ifndef PAVE_analyzer_types_EnumVariantParameter_h
+#define PAVE_analyzer_types_EnumVariantParameter_h
 
 #include <stdbool.h>
 

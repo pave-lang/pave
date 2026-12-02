@@ -1,5 +1,5 @@
-#ifndef PAVE_MEMBER_COMPLETION_INFO
-#define PAVE_MEMBER_COMPLETION_INFO
+#ifndef PAVE_analyzer_MemberCompletionInfo_h
+#define PAVE_analyzer_MemberCompletionInfo_h
 
 #include <stdbool.h>
 

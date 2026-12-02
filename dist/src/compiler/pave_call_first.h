@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CALL_FIRST
-#define PAVE_PAVE_CALL_FIRST
+#ifndef PAVE_compiler_pave_call_first_h
+#define PAVE_compiler_pave_call_first_h
 
 #include <stdint.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_USAGE_STRUCT
-#define PAVE_TYPE_USAGE_STRUCT
+#ifndef PAVE_compiler_TypeUsage_Struct_h
+#define PAVE_compiler_TypeUsage_Struct_h
 
 #include <stdbool.h>
 

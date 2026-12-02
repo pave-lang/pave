@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPEDEF_C
-#define PAVE_TYPEDEF_C
+#ifndef PAVE_analyzer_c_TypedefC_h
+#define PAVE_analyzer_c_TypedefC_h
 
 #include <std/str.h>
 struct Include;

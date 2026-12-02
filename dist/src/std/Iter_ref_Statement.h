@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_STATEMENT
-#define PAVE_ITER_REF_STATEMENT
+#ifndef PAVE_std_Iter_ref_Statement_h
+#define PAVE_std_Iter_ref_Statement_h
 
 #include <stdint.h>
 #include <stdbool.h>

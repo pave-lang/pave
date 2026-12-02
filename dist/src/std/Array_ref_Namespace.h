@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_REF_NAMESPACE
-#define PAVE_ARRAY_REF_NAMESPACE
+#ifndef PAVE_std_Array_ref_Namespace_h
+#define PAVE_std_Array_ref_Namespace_h
 
 #include <stdint.h>
 #include <stdbool.h>

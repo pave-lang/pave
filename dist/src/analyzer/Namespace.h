@@ -1,5 +1,5 @@
-#ifndef PAVE_NAMESPACE
-#define PAVE_NAMESPACE
+#ifndef PAVE_analyzer_Namespace_h
+#define PAVE_analyzer_Namespace_h
 
 #include <stdbool.h>
 #include <stdint.h>

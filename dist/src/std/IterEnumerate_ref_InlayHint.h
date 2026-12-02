@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_INLAY_HINT
-#define PAVE_ITER_ENUMERATE_REF_INLAY_HINT
+#ifndef PAVE_std_IterEnumerate_ref_InlayHint_h
+#define PAVE_std_IterEnumerate_ref_InlayHint_h
 
 #include <stdint.h>
 #include <stdbool.h>

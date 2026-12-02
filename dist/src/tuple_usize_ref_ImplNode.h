@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_IMPL_NODE
-#define PAVE_TUPLE_USIZE_REF_IMPL_NODE
+#ifndef PAVE_tuple_usize_ref_ImplNode_h
+#define PAVE_tuple_usize_ref_ImplNode_h
 
 #include <stdint.h>
 

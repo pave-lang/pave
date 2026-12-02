@@ -1,5 +1,5 @@
-#ifndef PAVE_FORMAT
-#define PAVE_FORMAT
+#ifndef PAVE_std_format_h
+#define PAVE_std_format_h
 
 #include <stdint.h>
 #include <stdbool.h>

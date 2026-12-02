@@ -1,5 +1,5 @@
-#ifndef PAVE_GLOBAL
-#define PAVE_GLOBAL
+#ifndef PAVE_analyzer_types_Global_h
+#define PAVE_analyzer_types_Global_h
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_USAGE_ENUM
-#define PAVE_TYPE_USAGE_ENUM
+#ifndef PAVE_compiler_TypeUsage_Enum_h
+#define PAVE_compiler_TypeUsage_Enum_h
 
 #include <stdbool.h>
 

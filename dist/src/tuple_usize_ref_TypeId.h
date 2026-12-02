@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_TYPE_ID
-#define PAVE_TUPLE_USIZE_REF_TYPE_ID
+#ifndef PAVE_tuple_usize_ref_TypeId_h
+#define PAVE_tuple_usize_ref_TypeId_h
 
 #include <stdint.h>
 

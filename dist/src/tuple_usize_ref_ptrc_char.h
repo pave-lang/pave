@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_PTRC_CHAR
-#define PAVE_TUPLE_USIZE_REF_PTRC_CHAR
+#ifndef PAVE_tuple_usize_ref_ptrc_char_h
+#define PAVE_tuple_usize_ref_ptrc_char_h
 
 #include <stdint.h>
 

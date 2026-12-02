@@ -1,5 +1,5 @@
-#ifndef PAVE_ARENA_ALLOC
-#define PAVE_ARENA_ALLOC
+#ifndef PAVE_std_ArenaAlloc_h
+#define PAVE_std_ArenaAlloc_h
 
 #include <stdint.h>
 

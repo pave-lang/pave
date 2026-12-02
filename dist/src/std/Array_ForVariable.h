@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_FOR_VARIABLE
-#define PAVE_ARRAY_FOR_VARIABLE
+#ifndef PAVE_std_Array_ForVariable_h
+#define PAVE_std_Array_ForVariable_h
 
 #include <stdint.h>
 #include <stdbool.h>

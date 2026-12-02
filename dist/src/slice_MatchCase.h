@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_MATCH_CASE
-#define PAVE_SLICE_MATCH_CASE
+#ifndef PAVE_slice_MatchCase_h
+#define PAVE_slice_MatchCase_h
 
 #include <analyzer/statement/MatchCase.h>
 #include <std/Iter_ref_MatchCase.h>

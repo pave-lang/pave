@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_TYPE
-#define PAVE_TUPLE_STR_TYPE
+#ifndef PAVE_tuple_str_Type_h
+#define PAVE_tuple_str_Type_h
 
 #include <std/str.h>
 #include <analyzer/types/Type.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_CIMPL_POINT
-#define PAVE_PAVE_CIMPL_POINT
+#ifndef PAVE_PaveCImplPoint_h
+#define PAVE_PaveCImplPoint_h
 
 #include "c_struct_impl_test.h"
 #include "assert.h"

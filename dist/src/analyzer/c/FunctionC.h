@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_C
-#define PAVE_FUNCTION_C
+#ifndef PAVE_analyzer_c_FunctionC_h
+#define PAVE_analyzer_c_FunctionC_h
 
 #include <std/str.h>
 #include <std/Array_ref_Expression.h>

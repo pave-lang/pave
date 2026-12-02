@@ -1,5 +1,5 @@
-#ifndef PAVE_FNV1A
-#define PAVE_FNV1A
+#ifndef PAVE_std_Fnv1a_h
+#define PAVE_std_Fnv1a_h
 
 #include <stdint.h>
 

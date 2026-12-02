@@ -1,5 +1,5 @@
-#ifndef PAVE_GENERIC_MAP
-#define PAVE_GENERIC_MAP
+#ifndef PAVE_analyzer_types_GenericMap_h
+#define PAVE_analyzer_types_GenericMap_h
 
 #include <stdbool.h>
 

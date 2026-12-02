@@ -1,5 +1,5 @@
-#ifndef PAVE_ROOT
-#define PAVE_ROOT
+#ifndef PAVE_analyzer_Root_h
+#define PAVE_analyzer_Root_h
 
 #include <stdbool.h>
 #include <stdint.h>

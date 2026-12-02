@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_NULL_NARROWING
-#define PAVE_TUPLE_USIZE_REF_NULL_NARROWING
+#ifndef PAVE_tuple_usize_ref_NullNarrowing_h
+#define PAVE_tuple_usize_ref_NullNarrowing_h
 
 #include <stdint.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_HASH_MAP_USIZE_TYPE_FUNCTION_USAGE
-#define PAVE_ITER_REF_HASH_MAP_USIZE_TYPE_FUNCTION_USAGE
+#ifndef PAVE_std_Iter_ref_HashMap_usize_TypeFunctionUsage_h
+#define PAVE_std_Iter_ref_HashMap_usize_TypeFunctionUsage_h
 
 #include <stdint.h>
 #include <stdbool.h>

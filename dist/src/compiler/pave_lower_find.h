@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_LOWER_FIND
-#define PAVE_PAVE_LOWER_FIND
+#ifndef PAVE_compiler_pave_lower_find_h
+#define PAVE_compiler_pave_lower_find_h
 
 #include <stdint.h>
 

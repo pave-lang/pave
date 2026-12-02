@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_FOR_VARIABLE
-#define PAVE_ITER_REF_FOR_VARIABLE
+#ifndef PAVE_std_Iter_ref_ForVariable_h
+#define PAVE_std_Iter_ref_ForVariable_h
 
 #include <stdint.h>
 #include <stdbool.h>

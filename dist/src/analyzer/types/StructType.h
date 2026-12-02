@@ -1,5 +1,5 @@
-#ifndef PAVE_STRUCT_TYPE
-#define PAVE_STRUCT_TYPE
+#ifndef PAVE_analyzer_types_StructType_h
+#define PAVE_analyzer_types_StructType_h
 
 #line 10 "src/analyzer/types/Struct.pv"
 enum StructType {

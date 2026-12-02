@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ANY
-#define PAVE_TRAIT_ANY
+#ifndef PAVE_std_trait_Any_h
+#define PAVE_std_trait_Any_h
 
 #include <stdint.h>
 

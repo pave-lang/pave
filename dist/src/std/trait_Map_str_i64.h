@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_I64
-#define PAVE_TRAIT_MAP_STR_I64
+#ifndef PAVE_std_trait_Map_str_i64_h
+#define PAVE_std_trait_Map_str_i64_h
 
 #include <stdint.h>
 #include <stdbool.h>

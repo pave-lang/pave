@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_ENUM_VARIANT_PARAM_INFO
-#define PAVE_TUPLE_USIZE_REF_ENUM_VARIANT_PARAM_INFO
+#ifndef PAVE_tuple_usize_ref_EnumVariantParamInfo_h
+#define PAVE_tuple_usize_ref_EnumVariantParamInfo_h
 
 #include <stdint.h>
 

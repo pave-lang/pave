@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_REF_MODULE
-#define PAVE_TUPLE_STR_REF_MODULE
+#ifndef PAVE_tuple_str_ref_Module_h
+#define PAVE_tuple_str_ref_Module_h
 
 #include <std/str.h>
 struct Module;

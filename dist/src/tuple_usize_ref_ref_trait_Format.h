@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_REF_TRAIT_FORMAT
-#define PAVE_TUPLE_USIZE_REF_REF_TRAIT_FORMAT
+#ifndef PAVE_tuple_usize_ref_ref_trait_Format_h
+#define PAVE_tuple_usize_ref_ref_trait_Format_h
 
 #include <stdint.h>
 

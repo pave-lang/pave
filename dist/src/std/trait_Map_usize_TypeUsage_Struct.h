@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_USIZE_TYPE_USAGE_STRUCT
-#define PAVE_TRAIT_MAP_USIZE_TYPE_USAGE_STRUCT
+#ifndef PAVE_std_trait_Map_usize_TypeUsage_Struct_h
+#define PAVE_std_trait_Map_usize_TypeUsage_Struct_h
 
 #include <stdint.h>
 #include <stdbool.h>

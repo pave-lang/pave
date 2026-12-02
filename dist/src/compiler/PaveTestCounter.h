@@ -1,5 +1,5 @@
-#ifndef PAVE_PAVE_TEST_COUNTER
-#define PAVE_PAVE_TEST_COUNTER
+#ifndef PAVE_compiler_PaveTestCounter_h
+#define PAVE_compiler_PaveTestCounter_h
 
 #include <stdint.h>
 

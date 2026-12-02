@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_ALLOCATOR
-#define PAVE_TRAIT_ALLOCATOR
+#ifndef PAVE_std_trait_Allocator_h
+#define PAVE_std_trait_Allocator_h
 
 #include <stdint.h>
 #include <stdbool.h>

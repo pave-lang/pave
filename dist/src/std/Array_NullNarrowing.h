@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_NULL_NARROWING
-#define PAVE_ARRAY_NULL_NARROWING
+#ifndef PAVE_std_Array_NullNarrowing_h
+#define PAVE_std_Array_NullNarrowing_h
 
 #include <stdint.h>
 #include <stdbool.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_U32_TYPE
-#define PAVE_HASH_MAP_U32_TYPE
+#ifndef PAVE_std_HashMap_u32_Type_h
+#define PAVE_std_HashMap_u32_Type_h
 
 #include <stdint.h>
 #include <stdbool.h>

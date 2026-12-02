@@ -1,5 +1,5 @@
-#ifndef PAVE_PARAMETER
-#define PAVE_PARAMETER
+#ifndef PAVE_analyzer_types_Parameter_h
+#define PAVE_analyzer_types_Parameter_h
 
 #include <analyzer/types/Type.h>
 struct Token;

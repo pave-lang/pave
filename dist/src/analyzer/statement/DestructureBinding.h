@@ -1,5 +1,5 @@
-#ifndef PAVE_DESTRUCTURE_BINDING
-#define PAVE_DESTRUCTURE_BINDING
+#ifndef PAVE_analyzer_statement_DestructureBinding_h
+#define PAVE_analyzer_statement_DestructureBinding_h
 
 struct Token;
 struct Type;

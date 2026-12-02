@@ -1,5 +1,5 @@
-#ifndef PAVE_STRUCT_C
-#define PAVE_STRUCT_C
+#ifndef PAVE_analyzer_c_StructC_h
+#define PAVE_analyzer_c_StructC_h
 
 #include <std/str.h>
 #include <std/HashMap_str_StructCField.h>

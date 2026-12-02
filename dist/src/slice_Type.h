@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_TYPE
-#define PAVE_SLICE_TYPE
+#ifndef PAVE_slice_Type_h
+#define PAVE_slice_Type_h
 
 #include <analyzer/types/Type.h>
 #include <std/Iter_ref_Type.h>

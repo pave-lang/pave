@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_REF_NAMESPACE
-#define PAVE_TRAIT_MAP_STR_REF_NAMESPACE
+#ifndef PAVE_std_trait_Map_str_ref_Namespace_h
+#define PAVE_std_trait_Map_str_ref_Namespace_h
 
 #include <stdbool.h>
 

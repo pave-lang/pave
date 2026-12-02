@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_MEMBER_COMPLETION_INFO
-#define PAVE_SLICE_MEMBER_COMPLETION_INFO
+#ifndef PAVE_slice_MemberCompletionInfo_h
+#define PAVE_slice_MemberCompletionInfo_h
 
 #include <analyzer/MemberCompletionInfo.h>
 #include <std/Iter_ref_MemberCompletionInfo.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_PREPROCESSOR_ELSE_IF
-#define PAVE_PREPROCESSOR_ELSE_IF
+#ifndef PAVE_analyzer_statement_PreprocessorElseIf_h
+#define PAVE_analyzer_statement_PreprocessorElseIf_h
 
 #include <std/Array_ref_Token.h>
 struct Block;

@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_VARIANT_RESULT
-#define PAVE_ENUM_VARIANT_RESULT
+#ifndef PAVE_analyzer_expression_EnumVariantResult_h
+#define PAVE_analyzer_expression_EnumVariantResult_h
 
 struct EnumVariant;
 struct EnumCValue;

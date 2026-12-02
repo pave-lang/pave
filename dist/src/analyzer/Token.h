@@ -1,5 +1,5 @@
-#ifndef PAVE_TOKEN
-#define PAVE_TOKEN
+#ifndef PAVE_analyzer_Token_h
+#define PAVE_analyzer_Token_h
 
 #include <stdint.h>
 #include <stdbool.h>

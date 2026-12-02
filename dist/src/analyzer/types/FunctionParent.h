@@ -1,5 +1,5 @@
-#ifndef PAVE_FUNCTION_PARENT
-#define PAVE_FUNCTION_PARENT
+#ifndef PAVE_analyzer_types_FunctionParent_h
+#define PAVE_analyzer_types_FunctionParent_h
 
 #include <stdint.h>
 

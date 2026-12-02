@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_FUNCTION_TEMP
-#define PAVE_SLICE_FUNCTION_TEMP
+#ifndef PAVE_slice_FunctionTemp_h
+#define PAVE_slice_FunctionTemp_h
 
 #include <compiler/FunctionTemp.h>
 #include <std/Iter_ref_FunctionTemp.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_RANGE
-#define PAVE_RANGE
+#ifndef PAVE_analyzer_Range_h
+#define PAVE_analyzer_Range_h
 
 #include <analyzer/Position.h>
 

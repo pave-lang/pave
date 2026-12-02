@@ -86,6 +86,30 @@ impl Generator {
         return true;
     }
 
+    // A header's include guard, spelled from its path under the output
+    // folder: by name alone, TestRig.h and test_rig.h would share
+    // PAVE_TEST_RIG, and a build that compiles their users together would
+    // lose one.
+    fn write_header_guard(&self, file: &FILE, header: &String) {
+        let path = header.as_str();
+        // make_path joins the output folder and the relative path with a '/'.
+        let start: usize = str::new(self.path).length + 1;
+        for line in 0..2 {
+            if line == 0 { fprintf(file, "#ifndef PAVE_"); } else { fprintf(file, "\n#define PAVE_"); }
+            let i: usize = start;
+            while i < path.length {
+                let c: char = path.ptr[i];
+                if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') {
+                    fprintf(file, "%c", c);
+                } else {
+                    fprintf(file, "_");
+                }
+                i += 1;
+            }
+        }
+        fprintf(file, "\n\n");
+    }
+
     fn write_str_lowercase(&self, file: &FILE, s: str) -> bool {
         let i: usize = 0;
         let length = s.length;

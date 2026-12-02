@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_USIZE
-#define PAVE_ITER_ENUMERATE_USIZE
+#ifndef PAVE_std_IterEnumerate_usize_h
+#define PAVE_std_IterEnumerate_usize_h
 
 #include <stdint.h>
 #include <stdbool.h>

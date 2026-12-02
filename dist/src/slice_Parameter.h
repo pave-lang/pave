@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_PARAMETER
-#define PAVE_SLICE_PARAMETER
+#ifndef PAVE_slice_Parameter_h
+#define PAVE_slice_Parameter_h
 
 #include <analyzer/types/Parameter.h>
 #include <std/Iter_ref_Parameter.h>

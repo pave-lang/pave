@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_CVALUE
-#define PAVE_ENUM_CVALUE
+#ifndef PAVE_analyzer_c_EnumCValue_h
+#define PAVE_analyzer_c_EnumCValue_h
 
 #include <stdint.h>
 

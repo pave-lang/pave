@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_SIGNATURE_INFO
-#define PAVE_ARRAY_SIGNATURE_INFO
+#ifndef PAVE_std_Array_SignatureInfo_h
+#define PAVE_std_Array_SignatureInfo_h
 
 #include <stdint.h>
 #include <stdbool.h>

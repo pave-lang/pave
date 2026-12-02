@@ -1,5 +1,5 @@
-#ifndef PAVE_TEST_INFO
-#define PAVE_TEST_INFO
+#ifndef PAVE_analyzer_TestInfo_h
+#define PAVE_analyzer_TestInfo_h
 
 #include <std/str.h>
 struct Token;

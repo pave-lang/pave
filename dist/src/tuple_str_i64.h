@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_I64
-#define PAVE_TUPLE_STR_I64
+#ifndef PAVE_tuple_str_i64_h
+#define PAVE_tuple_str_i64_h
 
 #include <stdint.h>
 

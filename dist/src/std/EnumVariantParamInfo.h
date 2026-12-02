@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_VARIANT_PARAM_INFO
-#define PAVE_ENUM_VARIANT_PARAM_INFO
+#ifndef PAVE_std_EnumVariantParamInfo_h
+#define PAVE_std_EnumVariantParamInfo_h
 
 #include <stdint.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_MATCH_STATEMENT
-#define PAVE_MATCH_STATEMENT
+#ifndef PAVE_analyzer_statement_MatchStatement_h
+#define PAVE_analyzer_statement_MatchStatement_h
 
 #include <std/Array_MatchCase.h>
 struct Expression;

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_DIAGNOSTIC
-#define PAVE_ITER_ENUMERATE_REF_DIAGNOSTIC
+#ifndef PAVE_std_IterEnumerate_ref_Diagnostic_h
+#define PAVE_std_IterEnumerate_ref_Diagnostic_h
 
 #include <stdint.h>
 #include <stdbool.h>

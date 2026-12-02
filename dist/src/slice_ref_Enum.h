@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_REF_ENUM
-#define PAVE_SLICE_REF_ENUM
+#ifndef PAVE_slice_ref_Enum_h
+#define PAVE_slice_ref_Enum_h
 
 #include <std/Iter_ref_ref_Enum.h>
 struct Enum;

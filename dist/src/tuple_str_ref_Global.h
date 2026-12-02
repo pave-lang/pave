@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_REF_GLOBAL
-#define PAVE_TUPLE_STR_REF_GLOBAL
+#ifndef PAVE_tuple_str_ref_Global_h
+#define PAVE_tuple_str_ref_Global_h
 
 #include <std/str.h>
 struct Global;

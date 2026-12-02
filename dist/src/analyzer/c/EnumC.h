@@ -1,5 +1,5 @@
-#ifndef PAVE_ENUM_C
-#define PAVE_ENUM_C
+#ifndef PAVE_analyzer_c_EnumC_h
+#define PAVE_analyzer_c_EnumC_h
 
 #include <std/str.h>
 #include <analyzer/c/ParentCpp.h>

@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_DESTRUCTURE_BINDING
-#define PAVE_ITER_REF_DESTRUCTURE_BINDING
+#ifndef PAVE_std_Iter_ref_DestructureBinding_h
+#define PAVE_std_Iter_ref_DestructureBinding_h
 
 #include <stdint.h>
 #include <stdbool.h>

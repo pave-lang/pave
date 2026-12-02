@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_IMPL_NODE
-#define PAVE_ARRAY_IMPL_NODE
+#ifndef PAVE_std_Array_ImplNode_h
+#define PAVE_std_Array_ImplNode_h
 
 #include <stdint.h>
 #include <stdbool.h>

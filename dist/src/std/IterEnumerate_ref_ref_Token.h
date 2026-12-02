@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_ENUMERATE_REF_REF_TOKEN
-#define PAVE_ITER_ENUMERATE_REF_REF_TOKEN
+#ifndef PAVE_std_IterEnumerate_ref_ref_Token_h
+#define PAVE_std_IterEnumerate_ref_ref_Token_h
 
 #include <stdint.h>
 #include <stdbool.h>

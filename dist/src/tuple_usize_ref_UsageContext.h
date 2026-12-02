@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_USIZE_REF_USAGE_CONTEXT
-#define PAVE_TUPLE_USIZE_REF_USAGE_CONTEXT
+#ifndef PAVE_tuple_usize_ref_UsageContext_h
+#define PAVE_tuple_usize_ref_UsageContext_h
 
 #include <stdint.h>
 

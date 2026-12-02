@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_TEST_INFO
-#define PAVE_SLICE_TEST_INFO
+#ifndef PAVE_slice_TestInfo_h
+#define PAVE_slice_TestInfo_h
 
 #include <analyzer/TestInfo.h>
 #include <std/Iter_ref_TestInfo.h>

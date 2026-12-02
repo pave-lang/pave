@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_ENUM_VARIANT
-#define PAVE_HASH_MAP_BUCKET_STR_ENUM_VARIANT
+#ifndef PAVE_std_HashMapBucket_str_EnumVariant_h
+#define PAVE_std_HashMapBucket_str_EnumVariant_h
 
 #include <std/str.h>
 #include <analyzer/types/EnumVariant.h>

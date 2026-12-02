@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_HASH
-#define PAVE_TRAIT_HASH
+#ifndef PAVE_std_trait_Hash_h
+#define PAVE_std_trait_Hash_h
 
 #include <std/Hash.h>
 

@@ -1,5 +1,5 @@
-#ifndef PAVE_TRAIT_MAP_STR_ARRAY_MEMBER_COMPLETION_INFO
-#define PAVE_TRAIT_MAP_STR_ARRAY_MEMBER_COMPLETION_INFO
+#ifndef PAVE_std_trait_Map_str_Array_MemberCompletionInfo_h
+#define PAVE_std_trait_Map_str_Array_MemberCompletionInfo_h
 
 #include <stdbool.h>
 

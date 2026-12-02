@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_SYMBOL_INFO
-#define PAVE_SLICE_SYMBOL_INFO
+#ifndef PAVE_slice_SymbolInfo_h
+#define PAVE_slice_SymbolInfo_h
 
 #include <analyzer/SymbolInfo.h>
 #include <std/Iter_ref_SymbolInfo.h>

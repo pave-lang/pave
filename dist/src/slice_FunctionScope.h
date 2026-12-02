@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_FUNCTION_SCOPE
-#define PAVE_SLICE_FUNCTION_SCOPE
+#ifndef PAVE_slice_FunctionScope_h
+#define PAVE_slice_FunctionScope_h
 
 #include <compiler/FunctionScope.h>
 #include <std/Iter_ref_FunctionScope.h>

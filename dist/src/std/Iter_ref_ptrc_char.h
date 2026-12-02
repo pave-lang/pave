@@ -1,5 +1,5 @@
-#ifndef PAVE_ITER_REF_PTRC_CHAR
-#define PAVE_ITER_REF_PTRC_CHAR
+#ifndef PAVE_std_Iter_ref_ptrc_char_h
+#define PAVE_std_Iter_ref_ptrc_char_h
 
 #include <stdint.h>
 #include <stdbool.h>

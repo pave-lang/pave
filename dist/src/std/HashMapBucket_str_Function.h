@@ -1,5 +1,5 @@
-#ifndef PAVE_HASH_MAP_BUCKET_STR_FUNCTION
-#define PAVE_HASH_MAP_BUCKET_STR_FUNCTION
+#ifndef PAVE_std_HashMapBucket_str_Function_h
+#define PAVE_std_HashMapBucket_str_Function_h
 
 #include <std/str.h>
 #include <analyzer/types/Function.h>

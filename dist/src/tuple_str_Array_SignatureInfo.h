@@ -1,5 +1,5 @@
-#ifndef PAVE_TUPLE_STR_ARRAY_SIGNATURE_INFO
-#define PAVE_TUPLE_STR_ARRAY_SIGNATURE_INFO
+#ifndef PAVE_tuple_str_Array_SignatureInfo_h
+#define PAVE_tuple_str_Array_SignatureInfo_h
 
 #include <std/str.h>
 #include <std/Array_SignatureInfo.h>

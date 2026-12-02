@@ -1,5 +1,5 @@
-#ifndef PAVE_ARRAY_DIAGNOSTIC
-#define PAVE_ARRAY_DIAGNOSTIC
+#ifndef PAVE_std_Array_Diagnostic_h
+#define PAVE_std_Array_Diagnostic_h
 
 #include <stdint.h>
 #include <stdbool.h>

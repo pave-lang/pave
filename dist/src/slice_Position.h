@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_POSITION
-#define PAVE_SLICE_POSITION
+#ifndef PAVE_slice_Position_h
+#define PAVE_slice_Position_h
 
 #include <analyzer/Position.h>
 #include <std/Iter_ref_Position.h>

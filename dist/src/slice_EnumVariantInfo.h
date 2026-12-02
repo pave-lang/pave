@@ -1,5 +1,5 @@
-#ifndef PAVE_SLICE_ENUM_VARIANT_INFO
-#define PAVE_SLICE_ENUM_VARIANT_INFO
+#ifndef PAVE_slice_EnumVariantInfo_h
+#define PAVE_slice_EnumVariantInfo_h
 
 #include <std/EnumVariantInfo.h>
 #include <std/Iter_ref_EnumVariantInfo.h>

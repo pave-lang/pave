@@ -1,5 +1,5 @@
-#ifndef PAVE_TYPE_IMPL
-#define PAVE_TYPE_IMPL
+#ifndef PAVE_analyzer_types_TypeImpl_h
+#define PAVE_analyzer_types_TypeImpl_h
 
 #include <stdint.h>
 
