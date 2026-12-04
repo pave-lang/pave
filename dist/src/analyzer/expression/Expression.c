@@ -4126,798 +4126,894 @@ struct Expression* Expression__make_member_function_call(struct Context* context
     return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = inner, ._1 = arguments} }, func_return_type);
 }
 
-#line 7 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 9 "src/analyzer/expression/ParseTypeExpression.pv"
+struct Array_Type Expression__parse_static_function_generics(struct Context* context, struct Type* member_type, struct Generics* generics) {
+    #line 10 "src/analyzer/expression/ParseTypeExpression.pv"
+    struct Array_Type parsed = (struct Array_Type) { .allocator = (struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator }, .data = 0, .length = 0, .capacity = 0 };
+    #line 11 "src/analyzer/expression/ParseTypeExpression.pv"
+    switch (member_type->type) {
+        #line 12 "src/analyzer/expression/ParseTypeExpression.pv"
+        case TYPE__FUNCTION: {
+            #line 12 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct Function* func_info = member_type->function_value._0;
+            #line 13 "src/analyzer/expression/ParseTypeExpression.pv"
+            if (func_info->generics.array.length > 0 && Context__check_value(context, TOKEN_TYPE__SYMBOL, "<")) {
+                #line 14 "src/analyzer/expression/ParseTypeExpression.pv"
+                parsed = Context__parse_generics(context, generics);
+            }
+        } break;
+        #line 17 "src/analyzer/expression/ParseTypeExpression.pv"
+        default: {
+        } break;
+    }
+    #line 19 "src/analyzer/expression/ParseTypeExpression.pv"
+    return parsed;
+}
+
+#line 25 "src/analyzer/expression/ParseTypeExpression.pv"
+struct Type* Expression__bind_static_function_generics(struct Context* context, struct Type* member_type, struct Array_Type* parsed_generics, struct Array_InvokeArgument* arguments, struct GenericMap* generic_map) {
+    #line 26 "src/analyzer/expression/ParseTypeExpression.pv"
+    switch (member_type->type) {
+        #line 27 "src/analyzer/expression/ParseTypeExpression.pv"
+        case TYPE__FUNCTION: {
+            #line 27 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct Function* func_info = member_type->function_value._0;
+            #line 28 "src/analyzer/expression/ParseTypeExpression.pv"
+            if (usize__Eq_usize__eq(func_info->generics.array.length, 0)) {
+                #line 28 "src/analyzer/expression/ParseTypeExpression.pv"
+                return member_type;
+            }
+            #line 29 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct GenericMap* func_generics = Expression__resolve_function_generics(context, func_info, parsed_generics, arguments);
+            #line 30 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct GenericMap combined = GenericMap__clone(func_generics, context->allocator);
+            #line 31 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct GenericMap* type_generics = generic_map;
+            #line 32 "src/analyzer/expression/ParseTypeExpression.pv"
+            if (type_generics != 0) {
+                #line 33 "src/analyzer/expression/ParseTypeExpression.pv"
+                { struct HashMapIter_str_usize __iter = HashMap_str_usize__iter(&type_generics->map);
+                #line 33 "src/analyzer/expression/ParseTypeExpression.pv"
+                while (HashMapIter_str_usize__next(&__iter)) {
+                    #line 33 "src/analyzer/expression/ParseTypeExpression.pv"
+                    struct str name = HashMapIter_str_usize__value(&__iter)->_0;
+
+                    #line 34 "src/analyzer/expression/ParseTypeExpression.pv"
+                    struct Type* concrete_type = GenericMap__get(type_generics, name);
+                    #line 35 "src/analyzer/expression/ParseTypeExpression.pv"
+                    if (concrete_type != 0) {
+                        #line 35 "src/analyzer/expression/ParseTypeExpression.pv"
+                        GenericMap__insert(&combined, name, *concrete_type);
+                    }
+                } }
+            }
+            #line 38 "src/analyzer/expression/ParseTypeExpression.pv"
+            struct GenericMap* stored_generics = ArenaAllocator__store_GenericMap(context->allocator, &combined);
+            #line 39 "src/analyzer/expression/ParseTypeExpression.pv"
+            return ArenaAllocator__store_Type(context->allocator, (struct Type[]){(struct Type) { .type = TYPE__FUNCTION, .function_value = { ._0 = func_info, ._1 = stored_generics} }});
+        } break;
+        #line 41 "src/analyzer/expression/ParseTypeExpression.pv"
+        default: {
+            #line 41 "src/analyzer/expression/ParseTypeExpression.pv"
+            return member_type;
+        } break;
+    }
+}
+
+#line 45 "src/analyzer/expression/ParseTypeExpression.pv"
 void Expression__record_static_member_symbol(struct Context* context, struct Token* member, struct Type* member_type, struct Type* owner_type) {
-    #line 8 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 46 "src/analyzer/expression/ParseTypeExpression.pv"
     if (!Context__should_record_symbols(context)) {
-        #line 8 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 46 "src/analyzer/expression/ParseTypeExpression.pv"
         return;
     }
 
-    #line 10 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 48 "src/analyzer/expression/ParseTypeExpression.pv"
     struct Token* member_def_token = 0;
-    #line 11 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 49 "src/analyzer/expression/ParseTypeExpression.pv"
     struct str member_def_path = context->path;
 
-    #line 13 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 51 "src/analyzer/expression/ParseTypeExpression.pv"
     switch (member_type->type) {
-        #line 14 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 52 "src/analyzer/expression/ParseTypeExpression.pv"
         case TYPE__FUNCTION: {
-            #line 14 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 52 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Function* func_info = member_type->function_value._0;
-            #line 15 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 53 "src/analyzer/expression/ParseTypeExpression.pv"
             member_def_token = func_info->name;
-            #line 16 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 54 "src/analyzer/expression/ParseTypeExpression.pv"
             if (func_info->context != 0) {
-                #line 16 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 54 "src/analyzer/expression/ParseTypeExpression.pv"
                 member_def_path = func_info->context->path;
             }
         } break;
-        #line 18 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 56 "src/analyzer/expression/ParseTypeExpression.pv"
         default: {
-            #line 19 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 57 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Type* __pave_tmp_0 = Type__resolve_typedef(owner_type);
             switch (__pave_tmp_0->type) {
-                #line 20 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 58 "src/analyzer/expression/ParseTypeExpression.pv"
                 case TYPE__STRUCT: {
-                    #line 20 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 58 "src/analyzer/expression/ParseTypeExpression.pv"
                     struct Struct* struct_info = __pave_tmp_0->struct_value._0;
-                    #line 21 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 59 "src/analyzer/expression/ParseTypeExpression.pv"
                     { struct Iter_ref_ref_Impl __iter = Array_ref_Impl__iter(&struct_info->impls);
-                    #line 21 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 59 "src/analyzer/expression/ParseTypeExpression.pv"
                     while (Iter_ref_ref_Impl__next(&__iter)) {
-                        #line 21 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 59 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct Impl* impl_info = *Iter_ref_ref_Impl__value(&__iter);
 
-                        #line 22 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 60 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct ImplConst** impl_const_ptr = HashMap_str_ref_ImplConst__find(&impl_info->consts, &member->value);
-                        #line 23 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 61 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (impl_const_ptr != 0) {
-                            #line 24 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 62 "src/analyzer/expression/ParseTypeExpression.pv"
                             struct ImplConst* impl_const = *impl_const_ptr;
-                            #line 25 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 63 "src/analyzer/expression/ParseTypeExpression.pv"
                             member_def_token = impl_const->name;
-                            #line 26 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 64 "src/analyzer/expression/ParseTypeExpression.pv"
                             member_def_path = impl_const->context->path;
                         }
                     } }
                 } break;
-                #line 30 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 68 "src/analyzer/expression/ParseTypeExpression.pv"
                 case TYPE__ENUM: {
-                    #line 30 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 68 "src/analyzer/expression/ParseTypeExpression.pv"
                     struct Enum* enum_info = __pave_tmp_0->enum_value._0;
-                    #line 31 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 69 "src/analyzer/expression/ParseTypeExpression.pv"
                     { struct Iter_ref_ref_Impl __iter = Array_ref_Impl__iter(&enum_info->impls);
-                    #line 31 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 69 "src/analyzer/expression/ParseTypeExpression.pv"
                     while (Iter_ref_ref_Impl__next(&__iter)) {
-                        #line 31 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 69 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct Impl* impl_info = *Iter_ref_ref_Impl__value(&__iter);
 
-                        #line 32 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 70 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct ImplConst** impl_const_ptr = HashMap_str_ref_ImplConst__find(&impl_info->consts, &member->value);
-                        #line 33 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 71 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (impl_const_ptr != 0) {
-                            #line 34 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 72 "src/analyzer/expression/ParseTypeExpression.pv"
                             struct ImplConst* impl_const = *impl_const_ptr;
-                            #line 35 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 73 "src/analyzer/expression/ParseTypeExpression.pv"
                             member_def_token = impl_const->name;
-                            #line 36 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 74 "src/analyzer/expression/ParseTypeExpression.pv"
                             member_def_path = impl_const->context->path;
                         }
                     } }
                 } break;
-                #line 40 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 78 "src/analyzer/expression/ParseTypeExpression.pv"
                 default: {
                 } break;
             }
         } break;
     }
 
-    #line 45 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 83 "src/analyzer/expression/ParseTypeExpression.pv"
     struct String member_type_label = Naming__get_type_decl(&context->root->naming_decl, member_type, context->type_self, 0);
-    #line 46 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 84 "src/analyzer/expression/ParseTypeExpression.pv"
     Context__record_symbol(context, member, String__as_str(&member_type_label), member_def_path, member_def_token);
 }
 
-#line 49 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 87 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_enum(struct Context* context, struct Token* token, struct Type* enum_type, struct Generics* generics) {
-    #line 50 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 88 "src/analyzer/expression/ParseTypeExpression.pv"
     if (Context__check_value(context, TOKEN_TYPE__SYMBOL, "::")) {
-        #line 51 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 89 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Token* dot_token = Context__current(context);
-        #line 52 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 90 "src/analyzer/expression/ParseTypeExpression.pv"
         Context__next_token(context);
-        #line 53 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 91 "src/analyzer/expression/ParseTypeExpression.pv"
         if (dot_token != 0) {
-            #line 53 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 91 "src/analyzer/expression/ParseTypeExpression.pv"
             Context__record_member_completion(context, dot_token, enum_type, true);
         }
-        #line 54 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 92 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Token* variant_name = Context__expect(context, TOKEN_TYPE__IDENTIFIER);
-        #line 55 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 93 "src/analyzer/expression/ParseTypeExpression.pv"
         if (variant_name == 0) {
-            #line 55 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 93 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 57 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 95 "src/analyzer/expression/ParseTypeExpression.pv"
         struct EnumVariantResult variant_result = Expression__get_enum_variant(context, enum_type, variant_name);
 
-        #line 59 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 97 "src/analyzer/expression/ParseTypeExpression.pv"
         switch (variant_result.type) {
-            #line 60 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 98 "src/analyzer/expression/ParseTypeExpression.pv"
             case ENUM_VARIANT_RESULT__NONE: {
-                #line 61 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 99 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__error_token(context, variant_name, "Unable to find enum variant or function");
-                #line 62 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 100 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             } break;
-            #line 64 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 102 "src/analyzer/expression/ParseTypeExpression.pv"
             case ENUM_VARIANT_RESULT__FUNCTION: {
-                #line 64 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 102 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Function* function = variant_result.function_value._0;
-                #line 64 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 102 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct GenericMap* generic_map = variant_result.function_value._1;
-                #line 65 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 103 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Type* member_type = ArenaAllocator__store_Type(context->allocator, (struct Type[]){(struct Type) { .type = TYPE__FUNCTION, .function_value = { ._0 = function, ._1 = generic_map} }});
-                #line 66 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 104 "src/analyzer/expression/ParseTypeExpression.pv"
                 Expression__record_static_member_symbol(context, variant_name, member_type, enum_type);
+                #line 105 "src/analyzer/expression/ParseTypeExpression.pv"
+                struct Array_Type parsed_generics = Expression__parse_static_function_generics(context, member_type, generics);
 
-                #line 68 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 107 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (!Context__check_value(context, TOKEN_TYPE__SYMBOL, "(")) {
-                    #line 69 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 108 "src/analyzer/expression/ParseTypeExpression.pv"
+                    if (parsed_generics.length > 0) {
+                        #line 109 "src/analyzer/expression/ParseTypeExpression.pv"
+                        struct Array_InvokeArgument no_arguments = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
+                        #line 110 "src/analyzer/expression/ParseTypeExpression.pv"
+                        member_type = Expression__bind_static_function_generics(context, member_type, &parsed_generics, &no_arguments, generic_map);
+                    }
+                    #line 112 "src/analyzer/expression/ParseTypeExpression.pv"
                     return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = member_type }, member_type);
                 }
 
-                #line 72 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 115 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct ParsedArguments* parsed = Expression__parse_call_arguments(context, generics);
-                #line 73 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 116 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (parsed == 0) {
-                    #line 73 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 116 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
-                #line 74 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 117 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Array_InvokeArgument arguments = parsed->arguments;
+                #line 118 "src/analyzer/expression/ParseTypeExpression.pv"
+                member_type = Expression__bind_static_function_generics(context, member_type, &parsed_generics, &arguments, generic_map);
 
-                #line 76 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 120 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (parsed->open_paren != 0 && parsed->close_paren != 0) {
-                    #line 77 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 121 "src/analyzer/expression/ParseTypeExpression.pv"
                     Expression__record_function_signature(context, member_type, parsed->open_paren, parsed->close_paren, parsed->comma_positions, false);
                 }
 
-                #line 80 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 124 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (!Expression__validate_arguments(context, token, member_type, &arguments, generic_map, false)) {
-                    #line 80 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 124 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
 
-                #line 82 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 126 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Type* func_return_type = Expression__get_return_type(context, member_type, token, generic_map);
-                #line 83 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 127 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (func_return_type == 0) {
-                    #line 83 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 127 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
 
-                #line 85 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 129 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Expression* func_expr = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = member_type }, member_type);
-                #line 86 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 130 "src/analyzer/expression/ParseTypeExpression.pv"
                 return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = func_expr, ._1 = arguments} }, func_return_type);
             } break;
-            #line 88 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 132 "src/analyzer/expression/ParseTypeExpression.pv"
             case ENUM_VARIANT_RESULT__ENUM_VARIANT: {
-                #line 88 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 132 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct EnumVariant* variant = variant_result.enumvariant_value;
-                #line 89 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 133 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct String variant_type_label = Naming__get_type_decl(&context->root->naming_decl, enum_type, context->type_self, 0);
-                #line 90 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 134 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__record_symbol(context, variant_name, String__as_str(&variant_type_label), variant->parent->context->path, variant->name);
 
-                #line 92 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 136 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Array_InvokeArgument arguments = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
 
-                #line 94 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 138 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (Context__check_value(context, TOKEN_TYPE__SYMBOL, "(")) {
-                    #line 95 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 139 "src/analyzer/expression/ParseTypeExpression.pv"
                     struct ParsedArguments* parsed = Expression__parse_call_arguments(context, generics);
-                    #line 96 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 140 "src/analyzer/expression/ParseTypeExpression.pv"
                     if (parsed == 0) {
-                        #line 96 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 140 "src/analyzer/expression/ParseTypeExpression.pv"
                         return 0;
                     }
-                    #line 97 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 141 "src/analyzer/expression/ParseTypeExpression.pv"
                     arguments = parsed->arguments;
                 } else if (Context__check_value(context, TOKEN_TYPE__SYMBOL, "{") && variant->names.length > 0) {
-                    #line 99 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 143 "src/analyzer/expression/ParseTypeExpression.pv"
                     if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "{")) {
-                        #line 99 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 143 "src/analyzer/expression/ParseTypeExpression.pv"
                         return 0;
                     }
 
-                    #line 101 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 145 "src/analyzer/expression/ParseTypeExpression.pv"
                     while (!Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-                        #line 102 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 146 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct Token* name = Context__expect(context, TOKEN_TYPE__IDENTIFIER);
-                        #line 103 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 147 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (name == 0) {
-                            #line 103 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 147 "src/analyzer/expression/ParseTypeExpression.pv"
                             return 0;
                         }
 
-                        #line 105 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 149 "src/analyzer/expression/ParseTypeExpression.pv"
                         struct Expression* value = 0;
-                        #line 106 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 150 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (Context__check_next(context, TOKEN_TYPE__SYMBOL, ":")) {
-                            #line 107 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 151 "src/analyzer/expression/ParseTypeExpression.pv"
                             value = Expression__parse(context, generics);
                         } else {
-                            #line 109 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 153 "src/analyzer/expression/ParseTypeExpression.pv"
                             struct Type* return_type = Context__get_value(context, name->value);
-                            #line 110 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 154 "src/analyzer/expression/ParseTypeExpression.pv"
                             if (return_type == 0) {
-                                #line 111 "src/analyzer/expression/ParseTypeExpression.pv"
+                                #line 155 "src/analyzer/expression/ParseTypeExpression.pv"
                                 Context__error_token(context, name, "Unable to find variable with this name");
-                                #line 112 "src/analyzer/expression/ParseTypeExpression.pv"
+                                #line 156 "src/analyzer/expression/ParseTypeExpression.pv"
                                 return 0;
                             }
-                            #line 114 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 158 "src/analyzer/expression/ParseTypeExpression.pv"
                             value = Expression__make(context->allocator, name, (struct ExpressionData) { .type = EXPRESSION_DATA__VARIABLE, .variable_value = name->value }, return_type);
                         }
 
-                        #line 117 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 161 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (value == 0) {
-                            #line 117 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 161 "src/analyzer/expression/ParseTypeExpression.pv"
                             return 0;
                         }
 
-                        #line 119 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 163 "src/analyzer/expression/ParseTypeExpression.pv"
                         Array_InvokeArgument__append(&arguments, (struct InvokeArgument) { .name = name, .value = value });
 
-                        #line 121 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 165 "src/analyzer/expression/ParseTypeExpression.pv"
                         if (!Context__check_next(context, TOKEN_TYPE__SYMBOL, ",") && !Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-                            #line 122 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 166 "src/analyzer/expression/ParseTypeExpression.pv"
                             Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}");
-                            #line 123 "src/analyzer/expression/ParseTypeExpression.pv"
+                            #line 167 "src/analyzer/expression/ParseTypeExpression.pv"
                             return 0;
                         }
                     }
 
-                    #line 127 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 171 "src/analyzer/expression/ParseTypeExpression.pv"
                     if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-                        #line 127 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 171 "src/analyzer/expression/ParseTypeExpression.pv"
                         return 0;
                     }
                 }
 
-                #line 130 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 174 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Expression* enum_variant = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__ENUM_VARIANT, .enumvariant_value = variant }, enum_type);
 
-                #line 132 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 176 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct GenericMap* generic_map = Type__get_generic_map(enum_type, context);
-                #line 133 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 177 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (!Expression__validate_enum_arguments(context, token, variant, &arguments, generic_map)) {
-                    #line 133 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 177 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
 
-                #line 135 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 179 "src/analyzer/expression/ParseTypeExpression.pv"
                 return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = enum_variant, ._1 = arguments} }, enum_type);
             } break;
-            #line 137 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 181 "src/analyzer/expression/ParseTypeExpression.pv"
             case ENUM_VARIANT_RESULT__CONST: {
-                #line 137 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 181 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct ImplConst* impl_const = variant_result.const_value;
-                #line 138 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 182 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Type* const_type = ArenaAllocator__store_Type(context->allocator, &impl_const->type);
-                #line 139 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 183 "src/analyzer/expression/ParseTypeExpression.pv"
                 Expression__record_static_member_symbol(context, variant_name, const_type, enum_type);
-                #line 140 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 184 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Expression* enum_expr = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = enum_type }, enum_type);
-                #line 141 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 185 "src/analyzer/expression/ParseTypeExpression.pv"
                 return Expression__make(context->allocator, variant_name, (struct ExpressionData) { .type = EXPRESSION_DATA__MEMBER_STATIC_EXPRESSION, .memberstaticexpression_value = { ._0 = enum_expr, ._1 = variant_name->value} }, const_type);
             } break;
-            #line 143 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 187 "src/analyzer/expression/ParseTypeExpression.pv"
             case ENUM_VARIANT_RESULT__ENUM_CVALUE: {
-                #line 144 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 188 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct String variant_type_label = Naming__get_type_decl(&context->root->naming_decl, enum_type, context->type_self, 0);
-                #line 145 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 189 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__record_symbol(context, variant_name, String__as_str(&variant_type_label), context->path, 0);
-                #line 146 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 190 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Expression* enum_expr = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = enum_type }, enum_type);
-                #line 147 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 191 "src/analyzer/expression/ParseTypeExpression.pv"
                 return Expression__make(context->allocator, variant_name, (struct ExpressionData) { .type = EXPRESSION_DATA__MEMBER_STATIC_EXPRESSION, .memberstaticexpression_value = { ._0 = enum_expr, ._1 = variant_name->value} }, enum_type);
             } break;
         }
     }
 
-    #line 162 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 206 "src/analyzer/expression/ParseTypeExpression.pv"
     return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = enum_type }, enum_type);
 }
 
-#line 165 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 209 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_struct(struct Context* context, struct Token* token, struct Type* struct_type, struct Generics* generics) {
-    #line 166 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 210 "src/analyzer/expression/ParseTypeExpression.pv"
     if (Context__check_value(context, TOKEN_TYPE__SYMBOL, "::")) {
-        #line 167 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 211 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Token* dot_token = Context__current(context);
-        #line 168 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 212 "src/analyzer/expression/ParseTypeExpression.pv"
         Context__next_token(context);
-        #line 169 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 213 "src/analyzer/expression/ParseTypeExpression.pv"
         if (dot_token != 0) {
-            #line 169 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 213 "src/analyzer/expression/ParseTypeExpression.pv"
             Context__record_member_completion(context, dot_token, struct_type, true);
         }
-        #line 170 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 214 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Token* member = Context__expect(context, TOKEN_TYPE__IDENTIFIER);
-        #line 171 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 215 "src/analyzer/expression/ParseTypeExpression.pv"
         if (member == 0) {
-            #line 171 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 215 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 173 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 217 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Type* member_type = Expression__get_member_type(context, struct_type, member, true);
-        #line 174 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 218 "src/analyzer/expression/ParseTypeExpression.pv"
         if (member_type == 0) {
-            #line 174 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 218 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
-        #line 175 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 219 "src/analyzer/expression/ParseTypeExpression.pv"
         Expression__record_static_member_symbol(context, member, member_type, struct_type);
 
-        #line 177 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 221 "src/analyzer/expression/ParseTypeExpression.pv"
         struct GenericMap* generic_map = Type__get_generic_map(struct_type, context);
+        #line 222 "src/analyzer/expression/ParseTypeExpression.pv"
+        struct Array_Type parsed_generics = Expression__parse_static_function_generics(context, member_type, generics);
 
-        #line 179 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 224 "src/analyzer/expression/ParseTypeExpression.pv"
         if (!Context__check_value(context, TOKEN_TYPE__SYMBOL, "(")) {
-            #line 180 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 225 "src/analyzer/expression/ParseTypeExpression.pv"
             switch (member_type->type) {
-                #line 181 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 226 "src/analyzer/expression/ParseTypeExpression.pv"
                 case TYPE__FUNCTION: {
-                    #line 182 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 227 "src/analyzer/expression/ParseTypeExpression.pv"
+                    if (parsed_generics.length > 0) {
+                        #line 228 "src/analyzer/expression/ParseTypeExpression.pv"
+                        struct Array_InvokeArgument no_arguments = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
+                        #line 229 "src/analyzer/expression/ParseTypeExpression.pv"
+                        member_type = Expression__bind_static_function_generics(context, member_type, &parsed_generics, &no_arguments, generic_map);
+                    }
+                    #line 231 "src/analyzer/expression/ParseTypeExpression.pv"
                     return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = member_type }, member_type);
                 } break;
-                #line 184 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 233 "src/analyzer/expression/ParseTypeExpression.pv"
                 default: {
-                    #line 185 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 234 "src/analyzer/expression/ParseTypeExpression.pv"
                     struct Expression* struct_expr = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = struct_type }, struct_type);
-                    #line 186 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 235 "src/analyzer/expression/ParseTypeExpression.pv"
                     return Expression__make(context->allocator, member, (struct ExpressionData) { .type = EXPRESSION_DATA__MEMBER_STATIC_EXPRESSION, .memberstaticexpression_value = { ._0 = struct_expr, ._1 = member->value} }, member_type);
                 } break;
             }
         } else {
-            #line 190 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 239 "src/analyzer/expression/ParseTypeExpression.pv"
             struct ParsedArguments* parsed = Expression__parse_call_arguments(context, generics);
-            #line 191 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 240 "src/analyzer/expression/ParseTypeExpression.pv"
             if (parsed == 0) {
-                #line 191 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 240 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
-            #line 192 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 241 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Array_InvokeArgument arguments = parsed->arguments;
+            #line 242 "src/analyzer/expression/ParseTypeExpression.pv"
+            member_type = Expression__bind_static_function_generics(context, member_type, &parsed_generics, &arguments, generic_map);
 
-            #line 194 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 244 "src/analyzer/expression/ParseTypeExpression.pv"
             switch (member_type->type) {
-                #line 195 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 245 "src/analyzer/expression/ParseTypeExpression.pv"
                 case TYPE__FUNCTION: {
-                    #line 196 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 246 "src/analyzer/expression/ParseTypeExpression.pv"
                     if (parsed->open_paren != 0 && parsed->close_paren != 0) {
-                        #line 197 "src/analyzer/expression/ParseTypeExpression.pv"
+                        #line 247 "src/analyzer/expression/ParseTypeExpression.pv"
                         Expression__record_function_signature(context, member_type, parsed->open_paren, parsed->close_paren, parsed->comma_positions, false);
                     }
                 } break;
-                #line 200 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 250 "src/analyzer/expression/ParseTypeExpression.pv"
                 default: {
                 } break;
             }
 
-            #line 203 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 253 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Expression__validate_arguments(context, token, member_type, &arguments, generic_map, false)) {
-                #line 203 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 253 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 205 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 255 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Type* func_return_type = Expression__get_return_type(context, member_type, token, generic_map);
-            #line 206 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 256 "src/analyzer/expression/ParseTypeExpression.pv"
             if (func_return_type == 0) {
-                #line 206 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 256 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 208 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 258 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Expression* func_expr = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = member_type }, member_type);
-            #line 209 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 259 "src/analyzer/expression/ParseTypeExpression.pv"
             return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = func_expr, ._1 = arguments} }, func_return_type);
         }
     } else if (Context__check_next(context, TOKEN_TYPE__SYMBOL, "{")) {
-        #line 212 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 262 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Array_InvokeArgument fields = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
 
-        #line 214 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 264 "src/analyzer/expression/ParseTypeExpression.pv"
         while (!Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-            #line 215 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 265 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Token* name = Context__expect(context, TOKEN_TYPE__IDENTIFIER);
-            #line 216 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 266 "src/analyzer/expression/ParseTypeExpression.pv"
             if (name == 0) {
-                #line 216 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 266 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 218 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 268 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Expression* value = 0;
-            #line 219 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 269 "src/analyzer/expression/ParseTypeExpression.pv"
             if (Context__check_next(context, TOKEN_TYPE__SYMBOL, ":")) {
-                #line 220 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 270 "src/analyzer/expression/ParseTypeExpression.pv"
                 value = Expression__parse(context, generics);
             } else {
-                #line 222 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 272 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Type* return_type = Context__get_value(context, name->value);
-                #line 223 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 273 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (return_type == 0) {
-                    #line 224 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 274 "src/analyzer/expression/ParseTypeExpression.pv"
                     Context__error_token(context, name, "Unable to find variable with this name");
-                    #line 225 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 275 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
 
-                #line 228 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 278 "src/analyzer/expression/ParseTypeExpression.pv"
                 value = Expression__make(context->allocator, name, (struct ExpressionData) { .type = EXPRESSION_DATA__VARIABLE, .variable_value = name->value }, return_type);
             }
 
-            #line 231 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 281 "src/analyzer/expression/ParseTypeExpression.pv"
             if (value == 0) {
-                #line 231 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 281 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 233 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 283 "src/analyzer/expression/ParseTypeExpression.pv"
             Array_InvokeArgument__append(&fields, (struct InvokeArgument) { .name = name, .value = value });
 
-            #line 235 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 285 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Context__check_next(context, TOKEN_TYPE__SYMBOL, ",") && !Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-                #line 236 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 286 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}");
-                #line 237 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 287 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
         }
 
-        #line 241 "src/analyzer/expression/ParseTypeExpression.pv"
-        if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-            #line 241 "src/analyzer/expression/ParseTypeExpression.pv"
-            return 0;
-        }
-
-        #line 243 "src/analyzer/expression/ParseTypeExpression.pv"
-        struct Type* resolved_struct_type = struct_type;
-        #line 244 "src/analyzer/expression/ParseTypeExpression.pv"
-        switch (struct_type->type) {
-            #line 245 "src/analyzer/expression/ParseTypeExpression.pv"
-            case TYPE__SELF: {
-                #line 246 "src/analyzer/expression/ParseTypeExpression.pv"
-                if (context->type_self == 0) {
-                    #line 246 "src/analyzer/expression/ParseTypeExpression.pv"
-                    return 0;
-                }
-                #line 247 "src/analyzer/expression/ParseTypeExpression.pv"
-                resolved_struct_type = context->type_self;
-            } break;
-            #line 249 "src/analyzer/expression/ParseTypeExpression.pv"
-            default: {
-            } break;
-        }
-
-        #line 252 "src/analyzer/expression/ParseTypeExpression.pv"
-        switch (resolved_struct_type->type) {
-            #line 253 "src/analyzer/expression/ParseTypeExpression.pv"
-            case TYPE__STRUCT: {
-                #line 253 "src/analyzer/expression/ParseTypeExpression.pv"
-                struct Struct* struct_info = resolved_struct_type->struct_value._0;
-                #line 254 "src/analyzer/expression/ParseTypeExpression.pv"
-                uintptr_t field_i = 0;
-                #line 255 "src/analyzer/expression/ParseTypeExpression.pv"
-                while (field_i < struct_info->fields.length) {
-                    #line 256 "src/analyzer/expression/ParseTypeExpression.pv"
-                    struct HashMapBucket_str_StructField* bucket = struct_info->fields.data + field_i;
-                    #line 257 "src/analyzer/expression/ParseTypeExpression.pv"
-                    if (bucket == 0) {
-                        #line 257 "src/analyzer/expression/ParseTypeExpression.pv"
-                        return 0;
-                    }
-                    #line 258 "src/analyzer/expression/ParseTypeExpression.pv"
-                    if (bucket->value.default_token_start != 0) {
-                        #line 259 "src/analyzer/expression/ParseTypeExpression.pv"
-                        bool already_provided = false;
-                        #line 260 "src/analyzer/expression/ParseTypeExpression.pv"
-                        uintptr_t arg_i = 0;
-                        #line 261 "src/analyzer/expression/ParseTypeExpression.pv"
-                        while (arg_i < fields.length) {
-                            #line 262 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct Token* arg_name = fields.data[arg_i].name;
-                            #line 263 "src/analyzer/expression/ParseTypeExpression.pv"
-                            if (arg_name != 0 && str__Eq_str__eq(arg_name->value, bucket->key)) {
-                                #line 264 "src/analyzer/expression/ParseTypeExpression.pv"
-                                already_provided = true;
-                                #line 265 "src/analyzer/expression/ParseTypeExpression.pv"
-                                break;
-                            }
-                            #line 267 "src/analyzer/expression/ParseTypeExpression.pv"
-                            arg_i += 1;
-                        }
-
-                        #line 270 "src/analyzer/expression/ParseTypeExpression.pv"
-                        if (!already_provided) {
-                            #line 271 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct Module* module = struct_info->module;
-                            #line 272 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct Context* struct_context = &module->context;
-                            #line 273 "src/analyzer/expression/ParseTypeExpression.pv"
-                            uintptr_t saved_pos = struct_context->pos;
-                            #line 274 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct_context->pos = bucket->value.default_token_start;
-                            #line 275 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct Expression* default_expr = Expression__parse(struct_context, &struct_info->generics);
-                            #line 276 "src/analyzer/expression/ParseTypeExpression.pv"
-                            struct_context->pos = saved_pos;
-
-                            #line 278 "src/analyzer/expression/ParseTypeExpression.pv"
-                            if (default_expr != 0) {
-                                #line 279 "src/analyzer/expression/ParseTypeExpression.pv"
-                                struct Token* field_name = bucket->value.name;
-                                #line 280 "src/analyzer/expression/ParseTypeExpression.pv"
-                                Array_InvokeArgument__append(&fields, (struct InvokeArgument) { .name = field_name, .value = default_expr });
-                            }
-                        }
-                    }
-                    #line 284 "src/analyzer/expression/ParseTypeExpression.pv"
-                    field_i += 1;
-                }
-            } break;
-            #line 287 "src/analyzer/expression/ParseTypeExpression.pv"
-            default: {
-            } break;
-        }
-
-        #line 290 "src/analyzer/expression/ParseTypeExpression.pv"
-        struct GenericMap* generic_map = Type__get_generic_map(struct_type, context);
         #line 291 "src/analyzer/expression/ParseTypeExpression.pv"
-        if (!Expression__validate_arguments(context, token, struct_type, &fields, generic_map, false)) {
+        if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}")) {
             #line 291 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
         #line 293 "src/analyzer/expression/ParseTypeExpression.pv"
-        struct Expression* struct_expression = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = struct_type }, struct_type);
+        struct Type* resolved_struct_type = struct_type;
         #line 294 "src/analyzer/expression/ParseTypeExpression.pv"
+        switch (struct_type->type) {
+            #line 295 "src/analyzer/expression/ParseTypeExpression.pv"
+            case TYPE__SELF: {
+                #line 296 "src/analyzer/expression/ParseTypeExpression.pv"
+                if (context->type_self == 0) {
+                    #line 296 "src/analyzer/expression/ParseTypeExpression.pv"
+                    return 0;
+                }
+                #line 297 "src/analyzer/expression/ParseTypeExpression.pv"
+                resolved_struct_type = context->type_self;
+            } break;
+            #line 299 "src/analyzer/expression/ParseTypeExpression.pv"
+            default: {
+            } break;
+        }
+
+        #line 302 "src/analyzer/expression/ParseTypeExpression.pv"
+        switch (resolved_struct_type->type) {
+            #line 303 "src/analyzer/expression/ParseTypeExpression.pv"
+            case TYPE__STRUCT: {
+                #line 303 "src/analyzer/expression/ParseTypeExpression.pv"
+                struct Struct* struct_info = resolved_struct_type->struct_value._0;
+                #line 304 "src/analyzer/expression/ParseTypeExpression.pv"
+                uintptr_t field_i = 0;
+                #line 305 "src/analyzer/expression/ParseTypeExpression.pv"
+                while (field_i < struct_info->fields.length) {
+                    #line 306 "src/analyzer/expression/ParseTypeExpression.pv"
+                    struct HashMapBucket_str_StructField* bucket = struct_info->fields.data + field_i;
+                    #line 307 "src/analyzer/expression/ParseTypeExpression.pv"
+                    if (bucket == 0) {
+                        #line 307 "src/analyzer/expression/ParseTypeExpression.pv"
+                        return 0;
+                    }
+                    #line 308 "src/analyzer/expression/ParseTypeExpression.pv"
+                    if (bucket->value.default_token_start != 0) {
+                        #line 309 "src/analyzer/expression/ParseTypeExpression.pv"
+                        bool already_provided = false;
+                        #line 310 "src/analyzer/expression/ParseTypeExpression.pv"
+                        uintptr_t arg_i = 0;
+                        #line 311 "src/analyzer/expression/ParseTypeExpression.pv"
+                        while (arg_i < fields.length) {
+                            #line 312 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct Token* arg_name = fields.data[arg_i].name;
+                            #line 313 "src/analyzer/expression/ParseTypeExpression.pv"
+                            if (arg_name != 0 && str__Eq_str__eq(arg_name->value, bucket->key)) {
+                                #line 314 "src/analyzer/expression/ParseTypeExpression.pv"
+                                already_provided = true;
+                                #line 315 "src/analyzer/expression/ParseTypeExpression.pv"
+                                break;
+                            }
+                            #line 317 "src/analyzer/expression/ParseTypeExpression.pv"
+                            arg_i += 1;
+                        }
+
+                        #line 320 "src/analyzer/expression/ParseTypeExpression.pv"
+                        if (!already_provided) {
+                            #line 321 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct Module* module = struct_info->module;
+                            #line 322 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct Context* struct_context = &module->context;
+                            #line 323 "src/analyzer/expression/ParseTypeExpression.pv"
+                            uintptr_t saved_pos = struct_context->pos;
+                            #line 324 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct_context->pos = bucket->value.default_token_start;
+                            #line 325 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct Expression* default_expr = Expression__parse(struct_context, &struct_info->generics);
+                            #line 326 "src/analyzer/expression/ParseTypeExpression.pv"
+                            struct_context->pos = saved_pos;
+
+                            #line 328 "src/analyzer/expression/ParseTypeExpression.pv"
+                            if (default_expr != 0) {
+                                #line 329 "src/analyzer/expression/ParseTypeExpression.pv"
+                                struct Token* field_name = bucket->value.name;
+                                #line 330 "src/analyzer/expression/ParseTypeExpression.pv"
+                                Array_InvokeArgument__append(&fields, (struct InvokeArgument) { .name = field_name, .value = default_expr });
+                            }
+                        }
+                    }
+                    #line 334 "src/analyzer/expression/ParseTypeExpression.pv"
+                    field_i += 1;
+                }
+            } break;
+            #line 337 "src/analyzer/expression/ParseTypeExpression.pv"
+            default: {
+            } break;
+        }
+
+        #line 340 "src/analyzer/expression/ParseTypeExpression.pv"
+        struct GenericMap* generic_map = Type__get_generic_map(struct_type, context);
+        #line 341 "src/analyzer/expression/ParseTypeExpression.pv"
+        if (!Expression__validate_arguments(context, token, struct_type, &fields, generic_map, false)) {
+            #line 341 "src/analyzer/expression/ParseTypeExpression.pv"
+            return 0;
+        }
+
+        #line 343 "src/analyzer/expression/ParseTypeExpression.pv"
+        struct Expression* struct_expression = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = struct_type }, struct_type);
+        #line 344 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = struct_expression, ._1 = fields} }, struct_type);
     } else if (Context__check_next(context, TOKEN_TYPE__SYMBOL, "(")) {
-        #line 296 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 346 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Array_InvokeArgument fields = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
 
-        #line 298 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 348 "src/analyzer/expression/ParseTypeExpression.pv"
         uintptr_t field_index = 0;
-        #line 299 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 349 "src/analyzer/expression/ParseTypeExpression.pv"
         while (!Context__check_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-            #line 300 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 350 "src/analyzer/expression/ParseTypeExpression.pv"
             struct String name = String__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
-            #line 301 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 351 "src/analyzer/expression/ParseTypeExpression.pv"
             String__append(&name, (struct str){ .ptr = "_", .length = strlen("_") });
-            #line 302 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 352 "src/analyzer/expression/ParseTypeExpression.pv"
             String__append_usize(&name, field_index);
-            #line 303 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 353 "src/analyzer/expression/ParseTypeExpression.pv"
             struct str name_str = String__as_str(&name);
 
-            #line 305 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 355 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Token name_token = *Context__current(context);
-            #line 306 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 356 "src/analyzer/expression/ParseTypeExpression.pv"
             name_token.value = name_str;
 
-            #line 308 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 358 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Expression* value = Expression__parse(context, generics);
-            #line 309 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 359 "src/analyzer/expression/ParseTypeExpression.pv"
             if (value == 0) {
-                #line 309 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 359 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 311 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 361 "src/analyzer/expression/ParseTypeExpression.pv"
             Array_InvokeArgument__append(&fields, (struct InvokeArgument) {
                 .name = ArenaAllocator__store_Token(context->allocator, &name_token),
                 .value = value,
             });
 
-            #line 316 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 366 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Context__check_next(context, TOKEN_TYPE__SYMBOL, ",") && !Context__check_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-                #line 317 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 367 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__expect_value(context, TOKEN_TYPE__SYMBOL, ")");
-                #line 318 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 368 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 321 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 371 "src/analyzer/expression/ParseTypeExpression.pv"
             field_index += 1;
         }
 
-        #line 324 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 374 "src/analyzer/expression/ParseTypeExpression.pv"
         if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-            #line 324 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 374 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 326 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 376 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Expression* struct_expression = Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = struct_type }, struct_type);
-        #line 327 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 377 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = struct_expression, ._1 = fields} }, struct_type);
     }
 
-    #line 330 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 380 "src/analyzer/expression/ParseTypeExpression.pv"
     return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__TYPE, .type_value = struct_type }, struct_type);
 }
 
-#line 333 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 383 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_class(struct Context* context, struct Token* token, struct Expression* parent, struct Generics* generics) {
-    #line 334 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 384 "src/analyzer/expression/ParseTypeExpression.pv"
     if (Context__check_next(context, TOKEN_TYPE__SYMBOL, "{")) {
-        #line 335 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 385 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Array_InvokeArgument fields = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
 
-        #line 337 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 387 "src/analyzer/expression/ParseTypeExpression.pv"
         while (!Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-            #line 338 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 388 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Token* name = Context__expect(context, TOKEN_TYPE__IDENTIFIER);
-            #line 339 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 389 "src/analyzer/expression/ParseTypeExpression.pv"
             if (name == 0) {
-                #line 339 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 389 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 341 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 391 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Expression* value = 0;
-            #line 342 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 392 "src/analyzer/expression/ParseTypeExpression.pv"
             if (Context__check_next(context, TOKEN_TYPE__SYMBOL, ":")) {
-                #line 343 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 393 "src/analyzer/expression/ParseTypeExpression.pv"
                 value = Expression__parse(context, generics);
             } else {
-                #line 345 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 395 "src/analyzer/expression/ParseTypeExpression.pv"
                 struct Type* return_type = Context__get_value(context, name->value);
-                #line 346 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 396 "src/analyzer/expression/ParseTypeExpression.pv"
                 if (return_type == 0) {
-                    #line 347 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 397 "src/analyzer/expression/ParseTypeExpression.pv"
                     Context__error_token(context, name, "Unable to find variable with this name");
-                    #line 348 "src/analyzer/expression/ParseTypeExpression.pv"
+                    #line 398 "src/analyzer/expression/ParseTypeExpression.pv"
                     return 0;
                 }
 
-                #line 351 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 401 "src/analyzer/expression/ParseTypeExpression.pv"
                 value = Expression__make(context->allocator, name, (struct ExpressionData) { .type = EXPRESSION_DATA__VARIABLE, .variable_value = name->value }, return_type);
             }
 
-            #line 354 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 404 "src/analyzer/expression/ParseTypeExpression.pv"
             if (value == 0) {
-                #line 354 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 404 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 356 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 406 "src/analyzer/expression/ParseTypeExpression.pv"
             Array_InvokeArgument__append(&fields, (struct InvokeArgument) { .name = name, .value = value });
 
-            #line 358 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 408 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Context__check_next(context, TOKEN_TYPE__SYMBOL, ",") && !Context__check_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-                #line 359 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 409 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}");
-                #line 360 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 410 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
         }
 
-        #line 364 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 414 "src/analyzer/expression/ParseTypeExpression.pv"
         if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-            #line 364 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 414 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 366 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 416 "src/analyzer/expression/ParseTypeExpression.pv"
         if (!Expression__validate_arguments(context, token, &parent->return_type, &fields, 0, false)) {
-            #line 366 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 416 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 368 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 418 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = parent, ._1 = fields} }, &parent->return_type);
     } else if (Context__check_next(context, TOKEN_TYPE__SYMBOL, "(")) {
-        #line 370 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 420 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Array_InvokeArgument arguments = Array_InvokeArgument__new((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator });
 
-        #line 372 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 422 "src/analyzer/expression/ParseTypeExpression.pv"
         while (!Context__check_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-            #line 373 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 423 "src/analyzer/expression/ParseTypeExpression.pv"
             struct Expression* argument = Expression__parse(context, generics);
-            #line 374 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 424 "src/analyzer/expression/ParseTypeExpression.pv"
             if (argument == 0) {
-                #line 374 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 424 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
 
-            #line 376 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 426 "src/analyzer/expression/ParseTypeExpression.pv"
             Array_InvokeArgument__append(&arguments, (struct InvokeArgument) { .name = 0, .value = argument });
 
-            #line 378 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 428 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Context__check_next(context, TOKEN_TYPE__SYMBOL, ",") && !Context__check_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-                #line 379 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 429 "src/analyzer/expression/ParseTypeExpression.pv"
                 Context__expect_value(context, TOKEN_TYPE__SYMBOL, ")");
-                #line 380 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 430 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
         }
 
-        #line 384 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 434 "src/analyzer/expression/ParseTypeExpression.pv"
         if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-            #line 384 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 434 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 386 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 436 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__INVOKE, .invoke_value = { ._0 = parent, ._1 = arguments} }, &parent->return_type);
     }
 
-    #line 389 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 439 "src/analyzer/expression/ParseTypeExpression.pv"
     return parent;
 }
 
-#line 392 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 442 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_cpp(struct Context* context, struct Generics* generics) {
-    #line 393 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 443 "src/analyzer/expression/ParseTypeExpression.pv"
     struct Token* token = &context->tokens[context->pos];
 
-    #line 395 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 445 "src/analyzer/expression/ParseTypeExpression.pv"
     if (Context__check_next(context, TOKEN_TYPE__IDENTIFIER, "new")) {
-        #line 396 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 446 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Expression* placement = 0;
-        #line 397 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 447 "src/analyzer/expression/ParseTypeExpression.pv"
         if (Context__check_next(context, TOKEN_TYPE__SYMBOL, "(")) {
-            #line 398 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 448 "src/analyzer/expression/ParseTypeExpression.pv"
             placement = Expression__parse(context, generics);
-            #line 399 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 449 "src/analyzer/expression/ParseTypeExpression.pv"
             if (placement == 0) {
-                #line 399 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 449 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
-            #line 400 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 450 "src/analyzer/expression/ParseTypeExpression.pv"
             if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, ")")) {
-                #line 400 "src/analyzer/expression/ParseTypeExpression.pv"
+                #line 450 "src/analyzer/expression/ParseTypeExpression.pv"
                 return 0;
             }
         }
 
-        #line 403 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 453 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Expression* expression = Expression__parse(context, generics);
-        #line 404 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 454 "src/analyzer/expression/ParseTypeExpression.pv"
         if (expression == 0) {
-            #line 404 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 454 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 406 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 456 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Indirect* indirect = Indirect__new_pointer((struct trait_Allocator) { .vtable = &ARENA_ALLOCATOR__VTABLE__ALLOCATOR, .instance = context->allocator }, expression->return_type);
-        #line 407 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 457 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__CPP_EXPRESSION, .cppexpression_value = (struct CppExpression) { .type = CPP_EXPRESSION__NEW, .new_value = { .placement = placement, .expression = expression } } }, (struct Type[]){(struct Type) { .type = TYPE__INDIRECT, .indirect_value = indirect }});
     } else if (Context__check_next(context, TOKEN_TYPE__IDENTIFIER, "delete")) {
-        #line 409 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 459 "src/analyzer/expression/ParseTypeExpression.pv"
         struct Expression* expression = Expression__parse(context, generics);
-        #line 410 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 460 "src/analyzer/expression/ParseTypeExpression.pv"
         if (expression == 0) {
-            #line 410 "src/analyzer/expression/ParseTypeExpression.pv"
+            #line 460 "src/analyzer/expression/ParseTypeExpression.pv"
             return 0;
         }
 
-        #line 412 "src/analyzer/expression/ParseTypeExpression.pv"
+        #line 462 "src/analyzer/expression/ParseTypeExpression.pv"
         return Expression__make(context->allocator, token, (struct ExpressionData) { .type = EXPRESSION_DATA__CPP_EXPRESSION, .cppexpression_value = (struct CppExpression) { .type = CPP_EXPRESSION__DELETE, .delete_value = expression } }, &context->root->type_unknown);
     }
 
-    #line 415 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 465 "src/analyzer/expression/ParseTypeExpression.pv"
     Context__error(context, "Expected new or delete in cpp expression");
-    #line 416 "src/analyzer/expression/ParseTypeExpression.pv"
+    #line 466 "src/analyzer/expression/ParseTypeExpression.pv"
     return 0;
 }
 

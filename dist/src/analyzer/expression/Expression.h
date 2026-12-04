@@ -21,6 +21,7 @@ struct Expression {
 #include <std/Array_Position.h>
 #include <analyzer/expression/EnumVariantResult.h>
 #include <std/Array_InvokeArgument.h>
+#include <std/Array_Type.h>
 struct ArenaAllocator;
 struct Token;
 struct Type;
@@ -118,19 +119,25 @@ struct Expression* Expression__make_type_function_call(struct Context* context, 
 #line 357 "src/analyzer/expression/ExpressionValidate.pv"
 struct Expression* Expression__make_member_function_call(struct Context* context, struct Expression* inner, struct Token* token, struct Type* type, struct Array_InvokeArgument arguments, struct GenericMap* generic_map);
 
-#line 7 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 9 "src/analyzer/expression/ParseTypeExpression.pv"
+struct Array_Type Expression__parse_static_function_generics(struct Context* context, struct Type* member_type, struct Generics* generics);
+
+#line 25 "src/analyzer/expression/ParseTypeExpression.pv"
+struct Type* Expression__bind_static_function_generics(struct Context* context, struct Type* member_type, struct Array_Type* parsed_generics, struct Array_InvokeArgument* arguments, struct GenericMap* generic_map);
+
+#line 45 "src/analyzer/expression/ParseTypeExpression.pv"
 void Expression__record_static_member_symbol(struct Context* context, struct Token* member, struct Type* member_type, struct Type* owner_type);
 
-#line 49 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 87 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_enum(struct Context* context, struct Token* token, struct Type* enum_type, struct Generics* generics);
 
-#line 165 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 209 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_struct(struct Context* context, struct Token* token, struct Type* struct_type, struct Generics* generics);
 
-#line 333 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 383 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_class(struct Context* context, struct Token* token, struct Expression* parent, struct Generics* generics);
 
-#line 392 "src/analyzer/expression/ParseTypeExpression.pv"
+#line 442 "src/analyzer/expression/ParseTypeExpression.pv"
 struct Expression* Expression__parse_cpp(struct Context* context, struct Generics* generics);
 
 #line 7 "src/analyzer/expression/PostfixExpression.pv"

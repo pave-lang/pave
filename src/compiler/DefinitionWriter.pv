@@ -200,7 +200,7 @@ impl DefinitionWriter {
         return func_context;
     }
 
-    // A non-generic co's state struct, in its parent's header.
+    // A co's state struct (a generic one's for `generics`), in its parent's header.
     fn write_coroutine_state(&self, file: &FILE, func_info: &Function, generics: &GenericMap) {
         let generator = self.generator;
         let func_context = self.find_coroutine_variables(func_info, generics);
@@ -526,8 +526,14 @@ impl DefinitionWriter {
                     let usage_info = *function_usage;
                     if func_info.generics.array.length > 0 {
                         for *usage_context in usage_info.usage_contexts {
+                            // A generic instance's own primitives: its type's don't hold them.
+                            generator.write_context_primitives(file, &usage_context.primitive_header, null);
                             include_writer.write(file, generator, &usage_context.signature, usage_context.generic_map, false);
                             usage_context.generic_map.self_type = generics.self_type;
+                            // A generic co's state, one per instance, as a non-generic one's.
+                            if func_info.type == FunctionType::Coroutine {
+                                self.write_coroutine_state(file, func_info, usage_context.generic_map);
+                            }
                             fprintf(file, "\n");
                             if !self.write_function_definition(file, func_info, usage_context.generic_map, null) { return false; }
                             fprintf(file, ";\n");
@@ -699,10 +705,16 @@ impl DefinitionWriter {
                     if function_usage != null {
                         if func_info.generics.array.length > 0 {
                             for usage_context in function_usage.usage_contexts {
+                                // A generic instance's own primitives: its type's don't hold them.
+                                generator.write_context_primitives(file, &usage_context.primitive_header, null);
                                 include_writer.write(file, generator, &usage_context.signature, usage_context.generic_map, false);
 
                                 // TODO: Test if this is actually needed
                                 usage_context.generic_map.self_type = generics.self_type;
+                                // A generic co's state, one per instance, as a non-generic one's.
+                                if func_info.type == FunctionType::Coroutine {
+                                    self.write_coroutine_state(file, func_info, usage_context.generic_map);
+                                }
                                 fprintf(file, "\n");
                                 if !self.write_function_definition(file, func_info, usage_context.generic_map, null) { return false; }
                                 fprintf(file, ";\n");
@@ -1244,6 +1256,7 @@ impl DefinitionWriter {
                             // TODO: Is this needed?
                             generics3.self_type = generics.self_type;
 
+                            generator.write_context_primitives(file, &usage_context.primitive_code, &usage_context.primitive_header);
                             include_writer.write(file, generator, &usage_context.body, generics3, true);
                             fprintf(file, "\n");
                             if !self.write_function_definition(file, func_info, generics3, null) {

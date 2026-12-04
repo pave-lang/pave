@@ -118,6 +118,9 @@ void ArenaAllocator__destroy(struct ArenaAllocator* self) {
     #line 217 "src/std/ArenaAllocator.pv"
     allocator.vtable->fn_free(allocator.instance, self);
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Function.h>
 #include <std/ArenaAllocator.h>
 
@@ -136,6 +139,9 @@ struct Function* ArenaAllocator__store_Function(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/GenericMap.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -153,6 +159,9 @@ struct GenericMap* ArenaAllocator__store_GenericMap(struct ArenaAllocator* self,
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Type.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -170,6 +179,9 @@ struct Type* ArenaAllocator__store_Type(struct ArenaAllocator* self, struct Type
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Indirect.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -187,6 +199,9 @@ struct Indirect* ArenaAllocator__store_Indirect(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Primitive.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -204,6 +219,9 @@ struct Primitive* ArenaAllocator__store_Primitive(struct ArenaAllocator* self, s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/Block.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -221,6 +239,9 @@ struct Block* ArenaAllocator__store_Block(struct ArenaAllocator* self, struct Bl
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/AssignmentStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -238,6 +259,9 @@ struct AssignmentStatement* ArenaAllocator__store_AssignmentStatement(struct Are
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/Scope.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -255,6 +279,9 @@ struct Scope* ArenaAllocator__store_Scope(struct ArenaAllocator* self, struct Sc
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/Token.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -272,6 +299,9 @@ struct Token* ArenaAllocator__store_Token(struct ArenaAllocator* self, struct To
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/GenericTypedef.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -289,6 +319,9 @@ struct GenericTypedef* ArenaAllocator__store_GenericTypedef(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/UnknownC.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -306,6 +339,9 @@ struct UnknownC* ArenaAllocator__store_UnknownC(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Sequence.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -323,6 +359,9 @@ struct Sequence* ArenaAllocator__store_Sequence(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Tuple.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -340,6 +379,9 @@ struct Tuple* ArenaAllocator__store_Tuple(struct ArenaAllocator* self, struct Tu
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/TypeImpl.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -357,6 +399,9 @@ struct TypeImpl* ArenaAllocator__store_TypeImpl(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/types/Generic.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -374,6 +419,9 @@ struct Generic* ArenaAllocator__store_Generic(struct ArenaAllocator* self, struc
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/expression/Expression.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -391,6 +439,9 @@ struct Expression* ArenaAllocator__store_Expression(struct ArenaAllocator* self,
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/expression/ParsedArguments.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -408,6 +459,9 @@ struct ParsedArguments* ArenaAllocator__store_ParsedArguments(struct ArenaAlloca
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/DeferStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -425,6 +479,9 @@ struct DeferStatement* ArenaAllocator__store_DeferStatement(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/ForStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -442,6 +499,9 @@ struct ForStatement* ArenaAllocator__store_ForStatement(struct ArenaAllocator* s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/MatchPattern.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -459,6 +519,9 @@ struct MatchPattern* ArenaAllocator__store_MatchPattern(struct ArenaAllocator* s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/IfStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -476,6 +539,9 @@ struct IfStatement* ArenaAllocator__store_IfStatement(struct ArenaAllocator* sel
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/LetStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -493,6 +559,9 @@ struct LetStatement* ArenaAllocator__store_LetStatement(struct ArenaAllocator* s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/MatchStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -510,6 +579,9 @@ struct MatchStatement* ArenaAllocator__store_MatchStatement(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/PreprocessorIfStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -527,6 +599,9 @@ struct PreprocessorIfStatement* ArenaAllocator__store_PreprocessorIfStatement(st
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/ReturnStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -544,6 +619,9 @@ struct ReturnStatement* ArenaAllocator__store_ReturnStatement(struct ArenaAlloca
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/WhileStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -561,6 +639,9 @@ struct WhileStatement* ArenaAllocator__store_WhileStatement(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/statement/YieldStatement.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -578,6 +659,9 @@ struct YieldStatement* ArenaAllocator__store_YieldStatement(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/ClassCpp.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -595,6 +679,9 @@ struct ClassCpp* ArenaAllocator__store_ClassCpp(struct ArenaAllocator* self, str
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/EnumC.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -612,6 +699,9 @@ struct EnumC* ArenaAllocator__store_EnumC(struct ArenaAllocator* self, struct En
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/FunctionC.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -629,6 +719,9 @@ struct FunctionC* ArenaAllocator__store_FunctionC(struct ArenaAllocator* self, s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/Include.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -646,6 +739,9 @@ struct Include* ArenaAllocator__store_Include(struct ArenaAllocator* self, struc
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <std/HashMap_str_Type.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -663,6 +759,9 @@ struct HashMap_str_Type* ArenaAllocator__store_HashMap_str_Type(struct ArenaAllo
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/IncludeContext.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -680,6 +779,9 @@ struct IncludeContext* ArenaAllocator__store_IncludeContext(struct ArenaAllocato
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/NamespaceCpp.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -697,6 +799,9 @@ struct NamespaceCpp* ArenaAllocator__store_NamespaceCpp(struct ArenaAllocator* s
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/StructC.h>
 
 #line 220 "src/std/ArenaAllocator.pv"
@@ -714,6 +819,9 @@ struct StructC* ArenaAllocator__store_StructC(struct ArenaAllocator* self, struc
     #line 225 "src/std/ArenaAllocator.pv"
     return new_memory;
 }
+#include <stdint.h>
+#include <stdbool.h>
+
 #include <analyzer/c/TypedefC.h>
 
 #line 220 "src/std/ArenaAllocator.pv"

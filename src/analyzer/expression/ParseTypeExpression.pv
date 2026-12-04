@@ -4,6 +4,44 @@ use types
 use c
 
 impl Expression {
+    // The `<...>` after a static generic function's name (`S::size<u16>`),
+    // empty if there's none or the function has no generics of its own.
+    fn parse_static_function_generics(context: &Context, member_type: &Type, generics: &Generics) -> Array<Type> {
+        let parsed = Array<Type> { allocator: context.allocator, data: null, length: 0, capacity: 0 };
+        match member_type {
+            Type::Function(func_info, _) => {
+                if func_info.generics.array.length > 0 && context.check_value(TokenType::Symbol, "<") {
+                    parsed = context.parse_generics(generics);
+                }
+            },
+            _ => {},
+        }
+        return parsed;
+    }
+
+    // A static function's own generics bound as a method call's are
+    // (parse_instance_member_expression_inner): those written, else what its
+    // arguments give, with its type's (`generic_map`) beside them.
+    fn bind_static_function_generics(context: &Context, member_type: &Type, parsed_generics: &Array<Type>, arguments: &Array<InvokeArgument>, generic_map: *GenericMap) -> *Type {
+        match member_type {
+            Type::Function(func_info, _) => {
+                if func_info.generics.array.length == 0 { return member_type; }
+                let func_generics = Expression::resolve_function_generics(context, func_info, parsed_generics, arguments);
+                let combined = func_generics.clone(context.allocator);
+                let type_generics = generic_map;
+                if type_generics != null {
+                    for (name, _) in type_generics.map {
+                        let concrete_type = type_generics.get(name);
+                        if concrete_type != null { combined.insert(name, *concrete_type); }
+                    }
+                }
+                let stored_generics = context.allocator.store(&combined);
+                return context.allocator.store(&Type::Function(func_info, stored_generics));
+            },
+            _ => { return member_type; },
+        }
+    }
+
     fn record_static_member_symbol(context: &Context, member: &Token, member_type: &Type, owner_type: &Type) {
         if !context.should_record_symbols() { return; }
 
@@ -64,14 +102,20 @@ impl Expression {
                 EnumVariantResult::Function(function, generic_map) => {
                     let member_type = context.allocator.store(&Type::Function(function, generic_map));
                     Expression::record_static_member_symbol(context, variant_name, member_type, enum_type);
+                    let parsed_generics = Expression::parse_static_function_generics(context, member_type, generics);
 
                     if !context.check_value(TokenType::Symbol, "(") {
+                        if parsed_generics.length > 0 {
+                            let no_arguments = Array<InvokeArgument>::new(context.allocator);
+                            member_type = Expression::bind_static_function_generics(context, member_type, &parsed_generics, &no_arguments, generic_map);
+                        }
                         return Expression::make(context.allocator, token, ExpressionData::Type(member_type), member_type);
                     }
 
                     let parsed = Expression::parse_call_arguments(context, generics);
                     if parsed == null { return null; }
                     let arguments = parsed.arguments;
+                    member_type = Expression::bind_static_function_generics(context, member_type, &parsed_generics, &arguments, generic_map);
 
                     if parsed.open_paren != null && parsed.close_paren != null {
                         Expression::record_function_signature(context, member_type, parsed.open_paren, parsed.close_paren, parsed.comma_positions, false);
@@ -175,10 +219,15 @@ impl Expression {
             Expression::record_static_member_symbol(context, member, member_type, struct_type);
 
             let generic_map = struct_type.get_generic_map(context);
+            let parsed_generics = Expression::parse_static_function_generics(context, member_type, generics);
 
             if !context.check_value(TokenType::Symbol, "(") {
                 match member_type {
                     Type::Function(_, _) => {
+                        if parsed_generics.length > 0 {
+                            let no_arguments = Array<InvokeArgument>::new(context.allocator);
+                            member_type = Expression::bind_static_function_generics(context, member_type, &parsed_generics, &no_arguments, generic_map);
+                        }
                         return Expression::make(context.allocator, token, ExpressionData::Type(member_type), member_type);
                     },
                     _ => {
@@ -190,6 +239,7 @@ impl Expression {
                 let parsed = Expression::parse_call_arguments(context, generics);
                 if parsed == null { return null; }
                 let arguments = parsed.arguments;
+                member_type = Expression::bind_static_function_generics(context, member_type, &parsed_generics, &arguments, generic_map);
 
                 match member_type {
                     Type::Function(_, _) => {

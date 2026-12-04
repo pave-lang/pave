@@ -1,0 +1,121 @@
+#include "stdlib.h"
+
+use std
+
+// Compiler regressions in functions with generics of their own: a static one
+// called through its type (`S::size(&value)`, `S::size<u16>()`), its generics
+// written or taken from its arguments as a method call's are; one taken as
+// &dyn Fn or &dyn Co with them written (`&S::size<u16>`); a generic co, whose
+// state is written for each instance; and their instances' primitives
+// included where they're declared and defined.
+
+struct PaveGenericSizes { base: i32 }
+
+impl PaveGenericSizes {
+    fn size<T>(value: &T) -> i32 { return cast<i32>(sizeof(T)); }
+    fn size_of<T>() -> i32 { return cast<i32>(sizeof(T)); }
+    fn store_size<T>(out: &i32) { *out = cast<i32>(sizeof(T)); }
+
+    co steps<T>(n: i32) -> i32 { for i in 0..n { yield i * cast<i32>(sizeof(T)); } }
+    co repeat<T>(value: &T, n: i32) -> T { for i in 0..n { yield *value; } }
+    co offsets<T>(&self, value: &T, n: i32) -> i32 { for i in 0..n { yield self.base + i * cast<i32>(sizeof(T)); } }
+}
+
+enum PaveGenericKind { A }
+
+impl PaveGenericKind {
+    co steps<T>(value: &T, n: i32) -> i32 { for i in 0..n { yield i * cast<i32>(sizeof(T)); } }
+}
+
+trait PaveGenericNamed { fn start(&self) -> i32; }
+
+impl PaveGenericNamed for PaveGenericSizes {
+    fn start(&self) -> i32 { return self.base; }
+    co based<T>(&self, value: &T, n: i32) -> i32 { for i in 0..n { yield self.start() + cast<i32>(sizeof(T)); } }
+}
+
+struct PaveGenericBox<A> { a: A }
+
+impl<A> PaveGenericBox<A> {
+    co pairs<B>(&self, other: &B, n: i32) -> i32 { for i in 0..n { yield cast<i32>(sizeof(A)) * 10 + cast<i32>(sizeof(B)) + i; } }
+    co sizes<B>(n: i32) -> i32 { for i in 0..n { yield cast<i32>(sizeof(A)) * 10 + cast<i32>(sizeof(B)); } }
+}
+
+co pave_generic_steps<T>(value: &T, n: i32) -> i32 { for i in 0..n { yield i * cast<i32>(sizeof(T)); } }
+
+fn pave_generic_sum(coroutine: &dyn Co<i32>, n: i32) -> i32 {
+    if !coroutine.set_arg(0, &n) { return -1; }
+    let sum = 0;
+    for value in coroutine.init(GeneralPurposeAllocator::default()) {
+        sum += value;
+    }
+    return sum;
+}
+
+test "a static generic fn takes its generics from its arguments or as written" {
+    let f = 1.0f;
+    let d = 1.0;
+    if PaveGenericSizes::size(&f) != 4 || PaveGenericSizes::size(&d) != 8 { abort(); }
+    if PaveGenericSizes::size_of<u16>() != 2 { abort(); }
+}
+
+test "a static generic fn with its generics written is passed as &dyn Fn" {
+    let result = 0;
+    let function: &dyn Fn = &PaveGenericSizes::store_size<u16>;
+    function.set_arg(0, &result);
+    function.execute();
+    if result != 2 { abort(); }
+}
+
+test "a static generic co is called with its generics inferred or written" {
+    let sum = 0;
+    for value in PaveGenericSizes::steps<u32>(3) { sum += value; }
+    if sum != 12 { abort(); }
+
+    let f = 2.5f;
+    let total = 0.0f;
+    for value in PaveGenericSizes::repeat(&f, 2) { total += value; }
+    if total != 5.0f { abort(); }
+
+    let d = 1.0;
+    sum = 0;
+    for value in PaveGenericKind::steps(&d, 3) { sum += value; }
+    if sum != 24 { abort(); }
+}
+
+test "a generic co is passed as &dyn Co with its generics written" {
+    if pave_generic_sum(&PaveGenericSizes::steps<u16>, 3) != 6 { abort(); }
+}
+
+test "a generic co method runs for each instance" {
+    let sizes = PaveGenericSizes { base: 100 };
+    let f = 1.0f;
+    let d = 1.0;
+    let sum = 0;
+    for value in sizes.offsets(&f, 2) { sum += value; }
+    if sum != 204 { abort(); }
+    sum = 0;
+    for value in sizes.offsets(&d, 2) { sum += value; }
+    if sum != 208 { abort(); }
+    sum = 0;
+    for value in sizes.based(&d, 1) { sum += value; }
+    if sum != 108 { abort(); }
+}
+
+test "a generic co on a generic struct has both its generics" {
+    let boxed = PaveGenericBox<f64> { a: 1.0 };
+    let small: u16 = 1;
+    let sum = 0;
+    for value in boxed.pairs(&small, 2) { sum += value; }
+    if sum != 165 { abort(); }
+    sum = 0;
+    for value in PaveGenericBox<u8>::sizes<u32>(1) { sum += value; }
+    if sum != 14 { abort(); }
+}
+
+test "a free generic co is called for each instance" {
+    let f = 1.0f;
+    let sum = 0;
+    for value in pave_generic_steps(&f, 3) { sum += value; }
+    if sum != 12 { abort(); }
+}

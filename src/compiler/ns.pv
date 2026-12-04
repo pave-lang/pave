@@ -16,3 +16,4 @@ mod ExpressionTest
 mod LoweringTest
 mod CallTest
 mod CoroutineTest
+mod GenericTest
