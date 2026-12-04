@@ -463,50 +463,15 @@ impl Naming {
                 }
             },
             Type::CoroutineInstance(func_info, generics2) => {
+                // Named as its function is (the struct its state is written
+                // in is), trait and generics included: a trait impl's co is
+                // Parent__Trait__name.
                 result.append(self.coroutine_instance_prefix);
-
-                let has_parent = false;
-                let parent_type: Type;
-
-                match func_info.parent {
-                    FunctionParent::Primitive(primitive, _, _) => {
-                        parent_type = Type::Primitive(primitive);
-                        has_parent = true;
-                    },
-                    FunctionParent::Enum(enum_info, _, _) => {
-                        parent_type = Type::Enum(enum_info, generics2);
-                        has_parent = true;
-                    },
-                    FunctionParent::Struct(struct_info, _, _) => {
-                        parent_type = Type::Struct(struct_info, generics2);
-                        has_parent = true;
-                    },
-                    FunctionParent::Type(type, _, _) => {
-                        if type.is_fat_pointer() {
-                            parent_type = *type.deref_1();
-                        } else {
-                            parent_type = *type;
-                        }
-                        has_parent = true;
-                    },
-                    _ => {},
-                }
-
-                if has_parent {
-                    if self.naming_ident != null {
-                        let parent_type_name = self.naming_ident.get_type_name(&parent_type, type_self, generics_map);
-                        result.append_string(&parent_type_name);
-                        result.append("__");
-                    } else {
-                        let parent_type_name = self.get_type_name(&parent_type, type_self, generics_map);
-                        result.append_string(&parent_type_name);
-                        result.append("__");
-                    }
-                }
-
-                let func_name = func_info.name;
-                if func_name == null { return result; }
-                result.append(func_name.value);
+                let function_type = Type::Function(func_info, generics2);
+                let function_name = self.get_type_name(&function_type, type_self, generics_map);
+                result.append_string(&function_name);
+                function_name.release();
+                return result;
             },
             Type::Self => {
                 if type_self.is_self() {

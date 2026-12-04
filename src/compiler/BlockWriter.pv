@@ -842,7 +842,7 @@ impl BlockWriter {
                                 expr.write_expression(file, iterable, generics);
                                 fprintf(file, ".vtable->fn_next(");
                                 expr.write_expression(file, iterable, generics);
-                                fprintf(file, ".instance)) {");
+                                fprintf(file, ".instance)) {\n");
 
                                 generator.indent += 1;
 

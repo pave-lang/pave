@@ -1730,7 +1730,7 @@ bool BlockWriter__write_block(struct BlockWriter* self, FILE* file, struct Type*
                             #line 844 "src/compiler/BlockWriter.pv"
                             ExpressionWriter__write_expression(&expr, file, iterable, generics);
                             #line 845 "src/compiler/BlockWriter.pv"
-                            fprintf(file, ".instance)) {");
+                            fprintf(file, ".instance)) {\n");
 
                             #line 847 "src/compiler/BlockWriter.pv"
                             generator->indent += 1;

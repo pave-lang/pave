@@ -1,0 +1,84 @@
+#include "stdlib.h"
+
+use std
+
+// Compiler regressions in coroutines: a co outside a plain struct impl (a free
+// function, a trait impl's, an enum's) is generated, called directly and
+// passed as &dyn Co, as a plain impl's always was; and a free fn is passed as
+// &dyn Fn. A trait that declares a co is an error (Trait::parse), not tested
+// here: the suite has no way to compile a program that fails.
+
+co pave_co_count(n: i32) -> i32 { for i in 0..n { yield i; } }
+
+fn pave_co_triple(out: &i32, n: i32) { *out = n * 3; }
+
+trait PaveCoTrait { fn value(&self) -> i32; }
+
+struct PaveCoStruct { x: i32 }
+
+impl PaveCoTrait for PaveCoStruct {
+    fn value(&self) -> i32 { return self.x; }
+    co count(n: i32) -> i32 { for i in 0..n { yield i * 10; } }
+}
+
+enum PaveCoEnum { A }
+
+impl PaveCoEnum {
+    co count(n: i32) -> i32 { for i in 0..n { yield i * 100; } }
+}
+
+impl PaveCoTrait for PaveCoEnum {
+    fn value(&self) -> i32 { return 9; }
+    co count_by_trait(n: i32) -> i32 { for i in 0..n { yield i + 1; } }
+}
+
+// Sums what `coroutine` yields given `n`, through &dyn Co.
+fn pave_co_sum(coroutine: &dyn Co<i32>, n: i32) -> i32 {
+    if !coroutine.set_arg(0, &n) { return -1; }
+    let sum = 0;
+    for value in coroutine.init(GeneralPurposeAllocator::default()) { sum += value; }
+    return sum;
+}
+
+test "a free co is called directly and passed as &dyn Co" {
+    let sum = 0;
+    for value in pave_co_count(4) { sum += value; }
+    if sum != 6 { abort(); }
+    if pave_co_sum(&pave_co_count, 4) != 6 { abort(); }
+}
+
+test "a free fn is passed as &dyn Fn" {
+    let result = 0;
+    let n = 5;
+    let function: &dyn Fn = &pave_co_triple;
+    // A reference parameter takes the pointer it's given.
+    function.set_arg(0, &result);
+    function.set_arg(1, &n);
+    function.execute();
+    if result != 15 { abort(); }
+}
+
+test "a co in a struct's trait impl is called directly and passed as &dyn Co" {
+    let sum = 0;
+    for value in PaveCoStruct::count(3) { sum += value; }
+    if sum != 30 { abort(); }
+    if pave_co_sum(&PaveCoStruct::count, 3) != 30 { abort(); }
+    let thing = PaveCoStruct { x: 7 };
+    if thing.value() != 7 { abort(); }
+}
+
+test "a co in an enum's impl is called directly and passed as &dyn Co" {
+    let sum = 0;
+    for value in PaveCoEnum::count(3) { sum += value; }
+    if sum != 300 { abort(); }
+    if pave_co_sum(&PaveCoEnum::count, 3) != 300 { abort(); }
+}
+
+test "a co in an enum's trait impl is called directly and passed as &dyn Co" {
+    let sum = 0;
+    for value in PaveCoEnum::count_by_trait(3) { sum += value; }
+    if sum != 6 { abort(); }
+    if pave_co_sum(&PaveCoEnum::count_by_trait, 3) != 6 { abort(); }
+    let a = PaveCoEnum::A;
+    if a.value() != 9 { abort(); }
+}

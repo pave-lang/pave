@@ -11,6 +11,7 @@
 #include <analyzer/types/Generic.h>
 #include <std/str.h>
 #include <analyzer/types/Function.h>
+#include <analyzer/types/FunctionType.h>
 #include <analyzer/types/FunctionParent.h>
 #include <std/String.h>
 #include <std/HashMapIter_str_Function.h>
@@ -138,118 +139,125 @@ bool Trait__fill_types(struct Trait* self, struct FunctionParent parent) {
                 #line 75 "src/analyzer/types/Trait.pv"
                 return false;
             }
+            #line 78 "src/analyzer/types/Trait.pv"
+            if (func_info.type == FUNCTION_TYPE__COROUTINE) {
+                #line 79 "src/analyzer/types/Trait.pv"
+                Context__error_token(context, func_info.name, "A trait can't declare a co");
+                #line 80 "src/analyzer/types/Trait.pv"
+                continue;
+            }
 
-            #line 77 "src/analyzer/types/Trait.pv"
+            #line 83 "src/analyzer/types/Trait.pv"
             func_info.parent = parent;
 
-            #line 79 "src/analyzer/types/Trait.pv"
+            #line 85 "src/analyzer/types/Trait.pv"
             HashMap_str_Function__insert(&self->functions, func_info.name->value, func_info);
         }
     }
 
-    #line 83 "src/analyzer/types/Trait.pv"
+    #line 89 "src/analyzer/types/Trait.pv"
     if (!Context__expect_value(context, TOKEN_TYPE__SYMBOL, "}")) {
-        #line 83 "src/analyzer/types/Trait.pv"
+        #line 89 "src/analyzer/types/Trait.pv"
         return false;
     }
 
-    #line 85 "src/analyzer/types/Trait.pv"
+    #line 91 "src/analyzer/types/Trait.pv"
     return true;
 }
 
-#line 88 "src/analyzer/types/Trait.pv"
+#line 94 "src/analyzer/types/Trait.pv"
 struct str Trait__get_key(struct Trait* self, struct trait_Allocator allocator) {
-    #line 89 "src/analyzer/types/Trait.pv"
+    #line 95 "src/analyzer/types/Trait.pv"
     struct Token* name = self->name;
-    #line 90 "src/analyzer/types/Trait.pv"
+    #line 96 "src/analyzer/types/Trait.pv"
     if (name == 0) {
-        #line 90 "src/analyzer/types/Trait.pv"
+        #line 96 "src/analyzer/types/Trait.pv"
         return (struct str){ .ptr = "", .length = strlen("") };
     }
 
-    #line 92 "src/analyzer/types/Trait.pv"
+    #line 98 "src/analyzer/types/Trait.pv"
     struct String key = String__new(allocator);
-    #line 93 "src/analyzer/types/Trait.pv"
+    #line 99 "src/analyzer/types/Trait.pv"
     String__append(&key, name->value);
-    #line 94 "src/analyzer/types/Trait.pv"
+    #line 100 "src/analyzer/types/Trait.pv"
     String__append(&key, (struct str){ .ptr = "#", .length = strlen("#") });
-    #line 95 "src/analyzer/types/Trait.pv"
+    #line 101 "src/analyzer/types/Trait.pv"
     String__append_usize(&key, self->generic_arity);
-    #line 96 "src/analyzer/types/Trait.pv"
+    #line 102 "src/analyzer/types/Trait.pv"
     return String__as_str(&key);
 }
 
-#line 99 "src/analyzer/types/Trait.pv"
+#line 105 "src/analyzer/types/Trait.pv"
 bool Trait__has_dynamic_dispatch(struct Trait* self) {
-    #line 100 "src/analyzer/types/Trait.pv"
+    #line 106 "src/analyzer/types/Trait.pv"
     if (self->typedefs.length != 0) {
-        #line 100 "src/analyzer/types/Trait.pv"
+        #line 106 "src/analyzer/types/Trait.pv"
         return false;
     }
 
-    #line 102 "src/analyzer/types/Trait.pv"
+    #line 108 "src/analyzer/types/Trait.pv"
     { struct HashMapIter_str_Function __iter = HashMap_str_Function__iter(&self->functions);
-    #line 102 "src/analyzer/types/Trait.pv"
+    #line 108 "src/analyzer/types/Trait.pv"
     while (HashMapIter_str_Function__next(&__iter)) {
-        #line 102 "src/analyzer/types/Trait.pv"
+        #line 108 "src/analyzer/types/Trait.pv"
         struct Function* func = &HashMapIter_str_Function__value(&__iter)->_1;
 
-        #line 103 "src/analyzer/types/Trait.pv"
+        #line 109 "src/analyzer/types/Trait.pv"
         if (usize__Eq_usize__eq(func->parameters.length, 0)) {
-            #line 103 "src/analyzer/types/Trait.pv"
+            #line 109 "src/analyzer/types/Trait.pv"
             continue;
         }
-        #line 104 "src/analyzer/types/Trait.pv"
+        #line 110 "src/analyzer/types/Trait.pv"
         struct Parameter* first_param = Array_Parameter__get(&func->parameters, 0);
-        #line 105 "src/analyzer/types/Trait.pv"
+        #line 111 "src/analyzer/types/Trait.pv"
         if (first_param == 0) {
-            #line 105 "src/analyzer/types/Trait.pv"
+            #line 111 "src/analyzer/types/Trait.pv"
             continue;
         }
-        #line 106 "src/analyzer/types/Trait.pv"
+        #line 112 "src/analyzer/types/Trait.pv"
         if (Type__is_self(&first_param->type)) {
-            #line 106 "src/analyzer/types/Trait.pv"
+            #line 112 "src/analyzer/types/Trait.pv"
             return false;
         }
     } }
 
-    #line 109 "src/analyzer/types/Trait.pv"
+    #line 115 "src/analyzer/types/Trait.pv"
     return true;
 }
 
-#line 112 "src/analyzer/types/Trait.pv"
+#line 118 "src/analyzer/types/Trait.pv"
 bool Trait__parse_functions(struct Trait* self) {
-    #line 113 "src/analyzer/types/Trait.pv"
+    #line 119 "src/analyzer/types/Trait.pv"
     struct Context* context = &self->module->context;
-    #line 116 "src/analyzer/types/Trait.pv"
+    #line 122 "src/analyzer/types/Trait.pv"
     struct GenericMap* self_generics = ArenaAllocator__store_GenericMap(context->allocator, (struct GenericMap[]){GenericMap__from_generics(context->allocator, &self->generics)});
-    #line 117 "src/analyzer/types/Trait.pv"
+    #line 123 "src/analyzer/types/Trait.pv"
     self->type_self = (struct Type) { .type = TYPE__TRAIT, .trait_value = { ._0 = self, ._1 = self_generics} };
-    #line 118 "src/analyzer/types/Trait.pv"
+    #line 124 "src/analyzer/types/Trait.pv"
     context->type_self = &self->type_self;
 
-    #line 120 "src/analyzer/types/Trait.pv"
+    #line 126 "src/analyzer/types/Trait.pv"
     { struct HashMapIter_str_Function __iter = HashMap_str_Function__iter(&self->functions);
-    #line 120 "src/analyzer/types/Trait.pv"
+    #line 126 "src/analyzer/types/Trait.pv"
     while (HashMapIter_str_Function__next(&__iter)) {
-        #line 120 "src/analyzer/types/Trait.pv"
+        #line 126 "src/analyzer/types/Trait.pv"
         struct Function* function = &HashMapIter_str_Function__value(&__iter)->_1;
 
-        #line 121 "src/analyzer/types/Trait.pv"
+        #line 127 "src/analyzer/types/Trait.pv"
         bool has_impl = function->token_start < function->token_end;
-        #line 122 "src/analyzer/types/Trait.pv"
+        #line 128 "src/analyzer/types/Trait.pv"
         if (!has_impl) {
-            #line 122 "src/analyzer/types/Trait.pv"
+            #line 128 "src/analyzer/types/Trait.pv"
             continue;
         }
 
-        #line 124 "src/analyzer/types/Trait.pv"
+        #line 130 "src/analyzer/types/Trait.pv"
         Function__parse_function(function, &self->generics);
     } }
 
-    #line 127 "src/analyzer/types/Trait.pv"
+    #line 133 "src/analyzer/types/Trait.pv"
     context->type_self = &context->root->type_self;
 
-    #line 129 "src/analyzer/types/Trait.pv"
+    #line 135 "src/analyzer/types/Trait.pv"
     return true;
 }

@@ -200,6 +200,15 @@ impl DefinitionWriter {
         return func_context;
     }
 
+    // A non-generic co's state struct, in its parent's header.
+    fn write_coroutine_state(&self, file: &FILE, func_info: &Function, generics: &GenericMap) {
+        let generator = self.generator;
+        let func_context = self.find_coroutine_variables(func_info, generics);
+        generator.function_context = &func_context;
+        self.write_function_coroutine(file, func_info, generics);
+        generator.function_context = null;
+    }
+
     fn write_function_coroutine(&self, file: &FILE, func_info: &Function, generics: &GenericMap) -> bool {
         let generator = self.generator;
         fprintf(file, "struct ");
@@ -496,8 +505,12 @@ impl DefinitionWriter {
                 if impl_functions_for_impl != null { function_usage = impl_functions_for_impl.find(&func_ptr); }
 
                 if func_info.generics.array.length == 0 {
+                    if func_info.type == FunctionType::Coroutine && function_usage != null && function_usage.usage_contexts.length > 0 {
+                        self.write_coroutine_state(file, func_info, generics);
+                    }
+
                     fprintf(file, "\n");
-                    if trait_info == null {
+                    if trait_info == null || func_info.type == FunctionType::Coroutine {
                         if !self.write_function_definition(file, func_info, generics, null) { return false; }
                     } else {
                         if !self.write_trait_function_decl(file, name.as_str(), trait_info, &impl_info.trait_type, func_info, generics) { return false; }
@@ -660,12 +673,11 @@ impl DefinitionWriter {
                 if impl_functions_for_impl != null { function_usage = impl_functions_for_impl.find(&func_ptr); }
 
                 if func_info.generics.array.length == 0 {
-                    if trait_info == null {
+                    // A co in a trait impl is written as in a plain one: no
+                    // trait declares one (Trait::parse).
+                    if trait_info == null || func_info.type == FunctionType::Coroutine {
                         if func_info.type == FunctionType::Coroutine && function_usage != null && function_usage.usage_contexts.length > 0 {
-                            let func_context = self.find_coroutine_variables(func_info, generics);
-                            generator.function_context = &func_context;
-                            self.write_function_coroutine(file, func_info, generics);
-                            generator.function_context = null;
+                            self.write_coroutine_state(file, func_info, generics);
                         }
 
                         fprintf(file, "\n");
@@ -1191,7 +1203,7 @@ impl DefinitionWriter {
                     }
 
                     fprintf(file, "\n");
-                    if trait_info != null {
+                    if trait_info != null && func_info.type != FunctionType::Coroutine {
                         if !self.write_trait_function_with_body(file, name.as_str(), func_info, trait_info, &impl_info.trait_type, generics, module, function_usage_context) { return false; }
                     } else {
                         if !self.write_function_definition(file, func_info, generics, null) {

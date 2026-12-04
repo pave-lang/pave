@@ -55,58 +55,61 @@ bool DefinitionWriter__write_function_definition(struct DefinitionWriter* self, 
 #line 187 "src/compiler/DefinitionWriter.pv"
 struct FunctionContext DefinitionWriter__find_coroutine_variables(struct DefinitionWriter* self, struct Function* func_info, struct GenericMap* generics);
 
-#line 203 "src/compiler/DefinitionWriter.pv"
+#line 204 "src/compiler/DefinitionWriter.pv"
+void DefinitionWriter__write_coroutine_state(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics);
+
+#line 212 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_function_coroutine(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics);
 
-#line 259 "src/compiler/DefinitionWriter.pv"
+#line 268 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_function_block(struct DefinitionWriter* self, FILE* file, struct str name, struct Function* func_info, struct GenericMap* generics, struct UsageContext* function_usage_context);
 
-#line 351 "src/compiler/DefinitionWriter.pv"
+#line 360 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_enum_definition(struct DefinitionWriter* self, FILE* file, struct Enum* enum_info, struct TypeUsage_Enum* usage, struct UsageContext* usage_context, struct IncludeWriter* include_writer);
 
-#line 562 "src/compiler/DefinitionWriter.pv"
+#line 575 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__is_cpp_type(struct Type* type);
 
-#line 575 "src/compiler/DefinitionWriter.pv"
+#line 588 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__is_cpp_pointer(struct Type* type);
 
-#line 584 "src/compiler/DefinitionWriter.pv"
+#line 597 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__has_cpp_signature(struct Function* func_info);
 
-#line 592 "src/compiler/DefinitionWriter.pv"
+#line 605 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_struct_definition(struct DefinitionWriter* self, FILE* file, struct Struct* struct_info, struct TypeUsage_Struct* usage, struct UsageContext* usage_context);
 
-#line 758 "src/compiler/DefinitionWriter.pv"
+#line 770 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_impl_definition(struct DefinitionWriter* self, FILE* file, struct str name, struct Impl* impl_info, struct GenericMap* generics);
 
-#line 782 "src/compiler/DefinitionWriter.pv"
+#line 794 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_primitive_definition(struct DefinitionWriter* self, FILE* file, struct Primitive* primitive_info, struct GenericMap* generics);
 
-#line 814 "src/compiler/DefinitionWriter.pv"
+#line 826 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_trait_definition(struct DefinitionWriter* self, FILE* file, struct Trait* trait_info, struct GenericMap* generics);
 
-#line 865 "src/compiler/DefinitionWriter.pv"
+#line 877 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_trait_function_with_body(struct DefinitionWriter* self, FILE* file, struct str name, struct Function* func_info, struct Trait* trait_info, struct Type* impl_trait_type, struct GenericMap* generics, struct Module* module, struct UsageContext* function_usage_context);
 
-#line 908 "src/compiler/DefinitionWriter.pv"
+#line 920 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_size(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics);
 
-#line 923 "src/compiler/DefinitionWriter.pv"
+#line 935 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_get_params(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics);
 
-#line 954 "src/compiler/DefinitionWriter.pv"
+#line 966 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_set_arg(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics, struct Module* module);
 
-#line 1024 "src/compiler/DefinitionWriter.pv"
+#line 1036 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_execute_or_init(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics, struct Module* module);
 
-#line 1104 "src/compiler/DefinitionWriter.pv"
+#line 1116 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_vtable(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics);
 
-#line 1144 "src/compiler/DefinitionWriter.pv"
+#line 1156 "src/compiler/DefinitionWriter.pv"
 void DefinitionWriter__write_dynamic_function_impl(struct DefinitionWriter* self, FILE* file, struct Function* func_info, struct GenericMap* generics, struct Module* module);
 
-#line 1157 "src/compiler/DefinitionWriter.pv"
+#line 1169 "src/compiler/DefinitionWriter.pv"
 bool DefinitionWriter__write_impls(struct DefinitionWriter* self, FILE* file, struct Module* module, struct Array_ref_Impl* impls, struct Array_HashMap_usize_TypeFunctionUsage* impl_functions, struct GenericMap* generics, struct IncludeWriter* include_writer);
 
 #endif

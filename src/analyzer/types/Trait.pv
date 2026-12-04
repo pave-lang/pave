@@ -73,6 +73,12 @@ impl Trait {
             } else {
                 let func_info: Function = Function::parse_optional_body(context);
                 if func_info.name == null { return false; }
+                // Its vtable has nowhere to put one: a co is passed as
+                // &dyn Co or written in an impl block.
+                if func_info.type == FunctionType::Coroutine {
+                    context.error_token(func_info.name, "A trait can't declare a co");
+                    continue;
+                }
 
                 func_info.parent = parent;
 

@@ -38,13 +38,13 @@ struct Trait Trait__parse(struct Module* module);
 #line 55 "src/analyzer/types/Trait.pv"
 bool Trait__fill_types(struct Trait* self, struct FunctionParent parent);
 
-#line 88 "src/analyzer/types/Trait.pv"
+#line 94 "src/analyzer/types/Trait.pv"
 struct str Trait__get_key(struct Trait* self, struct trait_Allocator allocator);
 
-#line 99 "src/analyzer/types/Trait.pv"
+#line 105 "src/analyzer/types/Trait.pv"
 bool Trait__has_dynamic_dispatch(struct Trait* self);
 
-#line 112 "src/analyzer/types/Trait.pv"
+#line 118 "src/analyzer/types/Trait.pv"
 bool Trait__parse_functions(struct Trait* self);
 
 #endif

@@ -85,6 +85,12 @@ impl FileGenerator {
 
         defs.write_function_block(code_file, name_str, func_info, generics, usage_context);
 
+        // Passed as a &dyn Fn or &dyn Co, as a method can be.
+        let is_dynamic = usage_context.impl_dynamic_function || (func_info.generics.array.length == 0 && usage.impl_dynamic_function);
+        if is_dynamic {
+            defs.write_dynamic_function_impl(code_file, func_info, generics, context.module);
+        }
+
         mem_file_save(code_file, code.c_str());
         mem_file_close(code_file);
 
@@ -118,6 +124,10 @@ impl FileGenerator {
         }
 
         fprintf(header_file, ";\n");
+
+        if is_dynamic {
+            defs.write_dynamic_function_instance_header(header_file, func_info, name_str, generics, generator.is_coroutine());
+        }
 
         self.close_c_linkage(header_file);
         fprintf(header_file, "\n#endif\n");
